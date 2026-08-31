@@ -1,0 +1,2597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国风起名 · 中式姓名工坊</title>
+<style>
+/* ============ 国风起名 · 样式 ============ */
+:root {
+  --paper: #f6f1e6;
+  --paper2: #fbf7ed;
+  --card: #fffdf7;
+  --ink: #2b2620;
+  --ink-soft: #6b6355;
+  --line: #e2d8c2;
+  --cinnabar: #a63a2b;
+  --cinnabar-deep: #8c2f22;
+  --gold: #b08d4a;
+  --wx-jin: #b8912f;
+  --wx-mu: #3e7c4f;
+  --wx-shui: #2e6e8e;
+  --wx-huo: #c0503d;
+  --wx-tu: #8a6d3b;
+  --shadow: 0 6px 18px rgba(60, 50, 30, .08);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 400px at 50% -100px, rgba(176,141,74,.10), transparent 60%),
+    var(--paper);
+  color: var(--ink);
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, "SimSun", "Microsoft YaHei", serif;
+  line-height: 1.7;
+}
+
+/* ---------- 头部 ---------- */
+.site-header {
+  padding: 34px 20px 18px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(176,141,74,.08), transparent);
+}
+.header-inner { display: inline-flex; align-items: center; gap: 18px; }
+.seal {
+  width: 52px; height: 52px;
+  background: var(--cinnabar);
+  color: #fdf6ec;
+  font-size: 30px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 8px;
+  transform: rotate(-4deg);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.55), 0 4px 10px rgba(140,47,34,.25);
+  user-select: none;
+}
+.header-text { text-align: left; }
+.site-header h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 10px;
+  font-weight: 700;
+}
+.subtitle { margin: 4px 0 0; color: var(--ink-soft); font-size: 13px; letter-spacing: 2px; }
+
+/* ---------- 标签页 ---------- */
+.tabs {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; justify-content: center; gap: 4px;
+  padding: 10px 12px 0;
+  background: rgba(246,241,230,.94);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+.tab {
+  appearance: none; border: 1px solid transparent; border-bottom: none;
+  background: transparent;
+  padding: 10px 20px;
+  font: inherit; font-size: 15px; letter-spacing: 2px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  border-radius: 8px 8px 0 0;
+  transition: all .18s ease;
+}
+.tab:hover { color: var(--cinnabar); }
+.tab.active {
+  background: var(--card);
+  color: var(--cinnabar);
+  font-weight: 700;
+  border-color: var(--line);
+  box-shadow: 0 -3px 0 var(--cinnabar) inset;
+}
+
+/* ---------- 布局 ---------- */
+.wrap { max-width: 980px; margin: 0 auto; padding: 22px 16px 60px; }
+.panel { display: none; animation: fadeIn .25s ease; }
+.panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 表单 ---------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--ink-soft); }
+.field.wide { grid-column: 1 / -1; }
+.field input, .field select {
+  font: inherit; font-size: 15px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffefb;
+  color: var(--ink);
+}
+.field input:focus, .field select:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(176,141,74,.18);
+}
+
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 2px 4px; }
+.chips.inline { margin: 0; }
+.chips-label { font-size: 13px; color: var(--ink-soft); margin-right: 4px; }
+.chip {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink-soft);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font: inherit; font-size: 13px; letter-spacing: 1px;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.chip:hover { border-color: var(--gold); color: var(--ink); }
+.chip.active {
+  background: var(--cinnabar);
+  border-color: var(--cinnabar);
+  color: #fff;
+}
+
+.actions { margin: 18px 0 6px; text-align: center; }
+.btn-primary {
+  appearance: none;
+  font: inherit; font-size: 17px; letter-spacing: 8px;
+  padding: 12px 52px;
+  color: #fff;
+  background: linear-gradient(180deg, var(--cinnabar), var(--cinnabar-deep));
+  border: none; border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(140,47,34,.3);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 9px 18px rgba(140,47,34,.36); }
+.btn-primary:active { transform: translateY(0); }
+
+.hint { color: var(--ink-soft); font-size: 13px; margin: 8px 0 0; }
+.hint.ok { color: var(--wx-mu); }
+
+/* ---------- 结果 ---------- */
+.results { margin-top: 22px; display: grid; gap: 16px; }
+.name-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gold);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+.name-top { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.big-name {
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.name-meta { color: var(--ink-soft); font-size: 13px; display: flex; gap: 10px; flex-wrap: wrap; }
+.name-meta b { color: var(--ink); font-weight: 600; }
+
+.char-rows { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; display: grid; gap: 8px; }
+.char-row { display: flex; gap: 14px; align-items: flex-start; }
+.char-cell {
+  flex: 0 0 40px;
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--cinnabar);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fdf8ec;
+  padding: 2px 0;
+}
+.char-info { font-size: 13px; color: var(--ink-soft); }
+.char-info .wx-badge {
+  display: inline-block;
+  min-width: 22px; text-align: center;
+  padding: 0 6px; margin-right: 6px;
+  border-radius: 6px; font-size: 12px; color: #fff;
+}
+.wx-jin  { background: var(--wx-jin); }
+.wx-mu   { background: var(--wx-mu); }
+.wx-shui { background: var(--wx-shui); }
+.wx-huo  { background: var(--wx-huo); }
+.wx-tu   { background: var(--wx-tu); }
+.wx-none { background: #b8b0a0; }
+.source { color: var(--gold); }
+
+.extra-line { margin-top: 10px; font-size: 12.5px; color: var(--ink-soft); border-top: 1px dashed var(--line); padding-top: 8px; }
+.extra-line b { color: var(--ink); }
+.warn {
+  margin-top: 8px; font-size: 12.5px;
+  color: #9a4b20;
+  background: #fbf1e4;
+  border: 1px solid #ecd7b8;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.copy-btn {
+  margin-top: 10px;
+  appearance: none;
+  font: inherit; font-size: 12px; letter-spacing: 2px;
+  padding: 4px 14px;
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.copy-btn:hover { color: var(--cinnabar); border-color: var(--cinnabar); }
+
+/* 家族结果 */
+.family-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.family-title {
+  font-size: 16px; letter-spacing: 3px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px; margin: 0 0 14px;
+  color: var(--cinnabar);
+}
+.family-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.family-table th, .family-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #efe7d4; }
+.family-table th { color: var(--ink-soft); font-weight: 600; font-size: 12.5px; }
+.family-table .fname { font-size: 22px; letter-spacing: 3px; font-weight: 700; white-space: nowrap; }
+.family-table .fchars { color: var(--ink-soft); font-size: 12.5px; }
+
+/* ---------- 字库 ---------- */
+.lib-toolbar { display: grid; gap: 12px; margin-bottom: 12px; }
+#lib-search {
+  font: inherit; font-size: 15px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+.lib-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+.lib-item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: default;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.lib-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.lib-item .lc { font-size: 26px; font-weight: 700; margin-right: 8px; }
+.lib-item .lpy { color: var(--ink-soft); font-size: 13px; }
+.lib-item .lm { font-size: 12.5px; color: var(--ink-soft); margin-top: 4px; }
+.lib-item .wx-badge { margin-top: 6px; }
+
+/* ---------- 知识 ---------- */
+.k-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.k-card h3 { margin: 0 0 8px; font-size: 17px; letter-spacing: 2px; color: var(--cinnabar); }
+.k-card input {
+  font: inherit; font-size: 15px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffefb;
+  width: 160px;
+}
+.k-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.k-table th, .k-table td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+.k-table th { background: #f7efdd; }
+.poem-item {
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 10px 0;
+  background: #fdfaf1;
+}
+.poem-item .pn { font-weight: 700; color: var(--ink); }
+.poem-item .pt { letter-spacing: 1px; margin: 4px 0; }
+.poem-item .pnote { font-size: 12.5px; color: var(--ink-soft); }
+
+/* ---------- 开屏弹层 ---------- */
+.splash {
+  position: fixed; inset: 0; z-index: 100;
+  display: none;
+  align-items: center; justify-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(1000px 500px at 50% -10%, rgba(176,141,74,.16), transparent 60%),
+    var(--paper);
+  overflow-y: auto;
+}
+.splash.show { display: flex; }
+.splash-box {
+  width: 100%; max-width: 720px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 36px 28px 30px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(60,50,30,.18);
+}
+.splash-seal { margin: 0 auto 14px; width: 60px; height: 60px; font-size: 34px; }
+.splash-title { margin: 0; font-size: 26px; letter-spacing: 10px; }
+.splash-prompt {
+  margin: 22px auto 18px;
+  font-size: 30px; font-weight: 700; letter-spacing: 4px;
+  color: var(--cinnabar);
+}
+.splash-box input {
+  font: inherit; font-size: 16px; text-align: center;
+  padding: 10px 14px; width: 220px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: #fffefb; color: var(--ink);
+}
+.splash-actions { margin-top: 18px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.splash-actions .btn-primary { letter-spacing: 3px; padding: 12px 30px; }
+.btn-ghost {
+  appearance: none; font: inherit; font-size: 15px; letter-spacing: 2px;
+  padding: 12px 22px; border-radius: 10px; cursor: pointer;
+  color: var(--ink-soft); background: transparent;
+  border: 1px solid var(--line);
+  transition: all .15s ease;
+}
+.btn-ghost:hover { color: var(--cinnabar); border-color: var(--cinnabar); }
+.splash .results { margin-top: 20px; text-align: left; max-height: 46vh; overflow-y: auto; }
+.splash-sub { margin-top: 18px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.splash-sub[hidden] { display: none; }
+
+/* ---------- 族谱导出（打印） ---------- */
+#print-sheet { display: none; }
+@media print {
+  body * { visibility: hidden; }
+  #print-sheet, #print-sheet * { visibility: visible; }
+  #print-sheet {
+    display: block !important;
+    position: absolute; left: 0; top: 0;
+    width: 100%; padding: 24px;
+    background: #fff; color: #000;
+    font-family: "SimSun", "Songti SC", serif;
+  }
+  #print-sheet h1 { font-size: 22px; text-align: center; letter-spacing: 8px; margin: 0 0 6px; }
+  #print-sheet .psub { text-align: center; font-size: 12px; margin: 0 0 14px; }
+  #print-sheet table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  #print-sheet th, #print-sheet td { border: 1px solid #333; padding: 6px 8px; text-align: left; vertical-align: top; }
+  #print-sheet th { background: #eee; }
+  #print-sheet .fname { font-size: 16px; letter-spacing: 3px; white-space: nowrap; }
+  #print-sheet .pfoot { text-align: right; font-size: 10px; color: #555; margin-top: 12px; }
+}
+
+/* ---------- 页脚 ---------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 20px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  background: rgba(176,141,74,.05);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 640px) {
+  .tabs { gap: 0; overflow-x: auto; }
+  .tab { padding: 10px 12px; font-size: 14px; letter-spacing: 1px; white-space: nowrap; }
+  .big-name { font-size: 38px; }
+  .form-grid { padding: 16px; }
+  .family-table .fchars { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div id="splash" class="splash">
+  <div class="splash-box">
+    <div class="seal splash-seal">名</div>
+    <h2 class="splash-title">国风起名</h2>
+    <p class="splash-prompt">不多逼逼，直接随机</p>
+    <input id="sp-surname" type="text" placeholder="姓氏（选填，留空随机）" maxlength="4" autocomplete="off">
+    <div class="splash-actions">
+      <button id="sp-go" class="btn-primary">⚡ 直接随机</button>
+      <button id="sp-skip" class="btn-ghost">跳过，进入完整工具</button>
+    </div>
+    <div id="sp-results" class="results"></div>
+    <div id="sp-sub" class="splash-sub" hidden>
+      <button id="sp-more" class="btn-ghost">再换一批</button>
+      <button id="sp-enter" class="btn-primary">进入完整工具</button>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="seal">名</div>
+    <div class="header-text">
+      <h1>国风起名</h1>
+      <p class="subtitle">中式姓名工坊 · 五行 · 天干地支 · 字辈排行 · 诗词典故 · 音韵字形</p>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="single">单名起名</button>
+  <button class="tab" data-tab="family">家族起名</button>
+  <button class="tab" data-tab="library">文化字库</button>
+  <button class="tab" data-tab="knowledge">文化小知识</button>
+</nav>
+
+<main class="wrap">
+
+  <!-- ================= 单名起名 ================= -->
+  <section id="panel-single" class="panel active">
+    <div class="form-grid">
+      <label class="field">姓氏
+        <input id="s-surname" type="text" placeholder="如：李" maxlength="4">
+      </label>
+      <label class="field">名字字数
+        <select id="s-count">
+          <option value="1">1 字</option>
+          <option value="2" selected>2 字</option>
+          <option value="3">3 字</option>
+        </select>
+      </label>
+      <label class="field">性别倾向
+        <select id="s-gender">
+          <option value="any">不限</option>
+          <option value="m">偏男</option>
+          <option value="f">偏女</option>
+        </select>
+      </label>
+      <label class="field">五行偏好
+        <select id="s-wx">
+          <option value="auto">平衡（推荐）</option>
+          <option value="jin">补 金</option>
+          <option value="mu">补 木</option>
+          <option value="shui">补 水</option>
+          <option value="huo">补 火</option>
+          <option value="tu">补 土</option>
+          <option value="bazi">按八字补缺（需填出生日期/时辰）</option>
+          <option value="any">不限</option>
+        </select>
+      </label>
+      <label class="field">出生年份（选填）
+        <input id="s-year" type="number" placeholder="如 2024" min="1900" max="2100">
+      </label>
+      <label class="field">出生日期（八字用，选填）
+        <input id="s-birthdate" type="date" min="1900-01-01" max="2100-12-31">
+      </label>
+      <label class="field">出生时辰（八字用，选填）
+        <select id="s-birthhour">
+          <option value="">未选</option>
+          <option value="0">子时 23:00–01:00</option>
+          <option value="2">丑时 01:00–03:00</option>
+          <option value="4">寅时 03:00–05:00</option>
+          <option value="6">卯时 05:00–07:00</option>
+          <option value="8">辰时 07:00–09:00</option>
+          <option value="10">巳时 09:00–11:00</option>
+          <option value="12">午时 11:00–13:00</option>
+          <option value="14">未时 13:00–15:00</option>
+          <option value="16">申时 15:00–17:00</option>
+          <option value="18">酉时 17:00–19:00</option>
+          <option value="20">戌时 19:00–21:00</option>
+          <option value="22">亥时 21:00–23:00</option>
+        </select>
+      </label>
+      <label class="field">生成数量
+        <select id="s-num">
+          <option>3</option><option selected>5</option><option>8</option><option>10</option>
+        </select>
+      </label>
+      <label class="field wide">避讳字（选填，逗号分隔，如长辈名用字）
+        <input id="s-avoid" type="text" placeholder="如：山,海,云">
+      </label>
+      <label class="field wide">长辈避讳姓名（选填，逗号分隔）
+        <input id="s-ancestors" type="text" placeholder="如：李建国,王秀英 —— 自动避开长辈名用字与同音字">
+      </label>
+    </div>
+
+    <div class="chips" id="s-styles">
+      <span class="chips-label">风格（可多选）</span>
+      <button class="chip" data-style="nature">自然山水</button>
+      <button class="chip active" data-style="poem">诗词典故</button>
+      <button class="chip" data-style="lucky">吉祥富贵</button>
+      <button class="chip" data-style="elegant">清雅文气</button>
+      <button class="chip" data-style="strong">刚健大气</button>
+      <button class="chip" data-style="gentle">温婉柔美</button>
+    </div>
+
+    <div class="actions">
+      <button id="s-go" class="btn-primary">起 名</button>
+    </div>
+    <p id="s-ganzhi-hint" class="hint"></p>
+    <div id="s-bazi-box"></div>
+    <div id="s-results" class="results"></div>
+  </section>
+
+  <!-- ================= 家族起名 ================= -->
+  <section id="panel-family" class="panel">
+    <div class="form-grid">
+      <label class="field">家族姓氏
+        <input id="f-surname" type="text" placeholder="如：李" maxlength="4">
+      </label>
+      <label class="field">家族人数
+        <select id="f-count">
+          <option>2</option><option selected>3</option><option>4</option><option>5</option>
+          <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+        </select>
+      </label>
+      <label class="field">名字字数
+        <select id="f-len">
+          <option value="2" selected>2 字</option>
+          <option value="3">3 字</option>
+        </select>
+      </label>
+      <label class="field">字辈诗（选填，用于取字辈字）
+        <select id="f-poem">
+          <option value="">不使用示例字辈诗</option>
+        </select>
+      </label>
+      <label class="field">字辈字
+        <input id="f-gen" type="text" placeholder="如：德（同辈共用字）" maxlength="1">
+      </label>
+      <label class="field">字辈字位置
+        <select id="f-genpos">
+          <option value="1">名首</option>
+          <option value="2">名中</option>
+          <option value="3">名末</option>
+        </select>
+      </label>
+      <label class="field">排行字
+        <select id="f-rank">
+          <option value="none">不使用</option>
+          <option value="bozhong">伯仲叔季</option>
+          <option value="yuanheng">元亨利贞</option>
+          <option value="renyi">仁义礼智信</option>
+          <option value="wenliang">温良恭俭让</option>
+          <option value="zhongxiao">孝悌忠信</option>
+          <option value="digits">一二三四…</option>
+          <option value="custom">自定序列</option>
+        </select>
+      </label>
+      <label class="field" id="f-rankcustom-wrap" hidden>自定排行序列
+        <input id="f-rankcustom" type="text" placeholder="按顺序，如：清雅儒俊">
+      </label>
+      <label class="field">五行偏好
+        <select id="f-wx">
+          <option value="auto">平衡（推荐）</option>
+          <option value="jin">补 金</option><option value="mu">补 木</option>
+          <option value="shui">补 水</option><option value="huo">补 火</option>
+          <option value="tu">补 土</option><option value="any">不限</option>
+        </select>
+      </label>
+      <label class="field">性别倾向
+        <select id="f-gender">
+          <option value="any">不限</option><option value="m">偏男</option><option value="f">偏女</option>
+        </select>
+      </label>
+      <label class="field wide">避讳字（选填）
+        <input id="f-avoid" type="text" placeholder="如：山,海">
+      </label>
+      <label class="field wide">长辈避讳姓名（选填，逗号分隔）
+        <input id="f-ancestors" type="text" placeholder="如：李建国 —— 自动避开长辈名用字与同音字">
+      </label>
+    </div>
+
+    <div class="chips" id="f-styles">
+      <span class="chips-label">统一风格（可多选）</span>
+      <button class="chip" data-style="nature">自然山水</button>
+      <button class="chip" data-style="poem">诗词典故</button>
+      <button class="chip active" data-style="lucky">吉祥富贵</button>
+      <button class="chip" data-style="elegant">清雅文气</button>
+      <button class="chip" data-style="strong">刚健大气</button>
+      <button class="chip" data-style="gentle">温婉柔美</button>
+    </div>
+
+    <p id="f-poem-show" class="hint"></p>
+    <div class="actions">
+      <button id="f-go" class="btn-primary">起家族名</button>
+    </div>
+    <div id="f-results" class="results"></div>
+  </section>
+
+  <!-- ================= 文化字库 ================= -->
+  <section id="panel-library" class="panel">
+    <div class="lib-toolbar">
+      <input id="lib-search" type="search" placeholder="搜索汉字 / 拼音 / 寓意，如：海、shan、玉">
+      <div class="chips inline" id="lib-wx">
+        <button class="chip active" data-wx="all">全部</button>
+        <button class="chip" data-wx="金">金</button>
+        <button class="chip" data-wx="木">木</button>
+        <button class="chip" data-wx="水">水</button>
+        <button class="chip" data-wx="火">火</button>
+        <button class="chip" data-wx="土">土</button>
+      </div>
+      <div class="chips inline" id="lib-gender">
+        <button class="chip active" data-g="all">不限</button>
+        <button class="chip" data-g="m">偏男</button>
+        <button class="chip" data-g="f">偏女</button>
+      </div>
+    </div>
+    <p class="hint">字库共 <span id="lib-total">0</span> 字，五行归属参考《康熙字典》等传统来源，不同流派或有差异。</p>
+    <div id="lib-grid" class="lib-grid"></div>
+  </section>
+
+  <!-- ================= 文化小知识 ================= -->
+  <section id="panel-knowledge" class="panel">
+    <div class="k-card">
+      <h3>① 天干地支 · 年份换算</h3>
+      <p>输入公历年份，查看对应干支与生肖（可对照孩子的出生年份）：</p>
+      <input id="k-year" type="number" placeholder="如 2024" min="1900" max="2100">
+      <p id="k-year-out" class="hint"></p>
+    </div>
+    <div class="k-card">
+      <h3>② 生肖取名习俗（民俗参考）</h3>
+      <table id="k-zodiac" class="k-table"></table>
+    </div>
+    <div class="k-card">
+      <h3>③ 字辈文化</h3>
+      <p>字辈（辈分派语）是同宗同族为区分世系而预定的谱名用字，通常按一首诗或一句对联逐代取用，同辈共用一字。常见如孔氏“希言公彦承，弘闻贞尚胤”，以及“忠孝传家远，诗书继世长”等。本工具支持：<b>同辈共用字</b> + <b>排行/序齿字</b>（伯仲叔季、元亨利贞等）组合生成整族名字。</p>
+      <div id="k-poems"></div>
+    </div>
+    <div class="k-card">
+      <h3>④ 五行与取名</h3>
+      <p>传统认为人名用字可与生辰八字互补（“补缺”）。本工具提供<b>五行偏好</b>筛选；真正的八字排盘需要出生年月日时，后续可接入。字的五行归属依《康熙字典》等传统说法，不同流派（如按部首、按音、按笔画）结论可能不同，请理性看待。</p>
+    </div>
+    <div class="k-card">
+      <h3>⑤ 三才五格（简化娱乐参考）</h3>
+      <p>五格指天格、人格、地格、外格、总格，由姓名笔画推算；三才即天、人、地三格五行。本工具用<b>简体笔画</b>简化计算并提示三才相生关系，未按《康熙字典》繁体笔画及各流派规则细分，<b>仅供娱乐参考</b>，请勿过度迷信。</p>
+    </div>
+    <div class="k-card">
+      <h3>⑥ 起名小贴士</h3>
+      <ul>
+        <li><b>音韵：</b>平仄相间、声调错落，念起来朗朗上口；避免相邻同声调与拗口音节。</li>
+        <li><b>字形：</b>结构协调、繁简得当，避免过于生僻或难写的字。</li>
+        <li><b>谐音：</b>连读后避免不雅谐音（工具已内置基础检测）。</li>
+        <li><b>避讳：</b>避免与直系长辈重名或同音。</li>
+        <li><b>寓意：</b>可托物言志（山河日月）、借典抒怀（诗词典故）、寄寓品德（仁义智信）、祈福纳吉（福禄寿喜）。</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>国风起名 · 原型演示 · 数据与结论仅供取名文化参考，不构成任何命理断言</p>
+</footer>
+
+<div id="print-sheet" class="print-sheet"></div>
+
+<script>
+/* ============================================================
+ * 中式起名 · 文化字库 (data.js)
+ * 说明：
+ *  - 每个字: { c: 汉字, py: 拼音(带声调数字, 如 shan1), wx: 五行, m: 寓意,
+ *              t: 风格标签, s: 出处(可选), st: 简体笔画, g: 性别倾向 m/f/n }
+ *  - 风格标签: 自然 山水 天象 花木 吉庆 文雅 刚健 温婉 品德 智慧 志向 诗词 数字 排行
+ *  - 五行归属参考《康熙字典》及传统命理常用说法，不同流派或有差异，仅供取名参考
+ * ============================================================ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) { module.exports = factory(); }
+  else { root.NAME_DATA = factory(); }
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  // ---------- 五行字库 ----------
+  var CHARS = [
+    // ===== 金 =====
+    {c:"铭",py:"ming2",wx:"金",m:"铭记功业，刻骨铭心",t:["文雅","刚健"],s:"",st:6,g:"m"},
+    {c:"锦",py:"jin3",wx:"金",m:"锦绣前程，华美富丽",t:["吉庆","文雅"],s:"",st:13,g:"n"},
+    {c:"锐",py:"rui4",wx:"金",m:"锐意进取，敏锐果敢",t:["刚健"],s:"",st:12,g:"m"},
+    {c:"锋",py:"feng1",wx:"金",m:"锋芒出众，锐不可当",t:["刚健"],s:"",st:12,g:"m"},
+    {c:"钧",py:"jun1",wx:"金",m:"千钧之重，庄重沉稳",t:["刚健"],s:"",st:9,g:"m"},
+    {c:"铮",py:"zheng1",wx:"金",m:"铮铮铁骨，刚正不屈",t:["刚健"],s:"",st:11,g:"m"},
+    {c:"钰",py:"yu4",wx:"金",m:"珍宝，坚毅贵重",t:["吉庆","文雅"],s:"",st:10,g:"n"},
+    {c:"鑫",py:"xin1",wx:"金",m:"金多兴旺，财源广进",t:["吉庆"],s:"",st:24,g:"n"},
+    {c:"铠",py:"kai3",wx:"金",m:"铠甲护身，坚毅守护",t:["刚健"],s:"",st:11,g:"m"},
+    {c:"铄",py:"shuo4",wx:"金",m:"烁金熔铸，光辉耀眼",t:["刚健"],s:"",st:10,g:"m"},
+    {c:"镜",py:"jing4",wx:"金",m:"明镜澄澈，照鉴自省",t:["文雅"],s:"",st:16,g:"n"},
+    {c:"银",py:"yin2",wx:"金",m:"银白纯净，宝贵清亮",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"瑜",py:"yu2",wx:"金",m:"美玉，瑕不掩瑜",t:["文雅","吉庆"],s:"",st:13,g:"n"},
+    {c:"瑞",py:"rui4",wx:"金",m:"祥瑞，吉兆临门",t:["吉庆"],s:"",st:13,g:"n"},
+    {c:"璟",py:"jing3",wx:"金",m:"玉的光彩，温润明亮",t:["文雅"],s:"",st:16,g:"n"},
+    {c:"琼",py:"qiong2",wx:"金",m:"美玉琼瑶，美好珍贵",t:["文雅"],s:"",st:12,g:"n"},
+    {c:"琛",py:"chen1",wx:"金",m:"珍宝，珍贵难得",t:["吉庆"],s:"",st:12,g:"m"},
+    {c:"琢",py:"zhuo2",wx:"金",m:"雕琢，精益求精",t:["文雅"],s:"",st:12,g:"n"},
+    {c:"珺",py:"jun4",wx:"金",m:"美玉，温润清雅",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"琪",py:"qi2",wx:"金",m:"美玉珍奇，美好非凡",t:["文雅"],s:"",st:12,g:"n"},
+    {c:"琳",py:"lin2",wx:"金",m:"美玉琳琅，文采出众",t:["文雅"],s:"",st:12,g:"n"},
+    {c:"珩",py:"heng2",wx:"金",m:"佩玉，温润有德",t:["文雅"],s:"",st:10,g:"n"},
+    {c:"璧",py:"bi4",wx:"金",m:"完璧归赵，珍贵无瑕",t:["文雅"],s:"",st:18,g:"n"},
+    {c:"钺",py:"yue4",wx:"金",m:"兵钺，威严庄重",t:["刚健"],s:"",st:10,g:"m"},
+    {c:"剑",py:"jian4",wx:"金",m:"宝剑，刚正不阿",t:["刚健"],s:"",st:9,g:"m"},
+    {c:"铎",py:"duo2",wx:"金",m:"木铎金声，宣扬教化",t:["文雅"],s:"",st:11,g:"m"},
+    {c:"鉴",py:"jian4",wx:"金",m:"明鉴，审察明辨",t:["文雅","智慧"],s:"",st:13,g:"n"},
+    {c:"钦",py:"qin1",wx:"金",m:"钦佩敬重，尊贵",t:["文雅"],s:"",st:9,g:"m"},
+    {c:"钟",py:"zhong1",wx:"金",m:"钟灵毓秀，汇聚钟爱",t:["文雅"],s:"",st:9,g:"n"},
+    {c:"刚",py:"gang1",wx:"金",m:"刚强坚毅，刚正不阿",t:["刚健"],s:"",st:6,g:"m"},
+    {c:"珊",py:"shan1",wx:"金",m:"珊瑚珍丽，美好",t:["文雅","温婉"],s:"",st:9,g:"f"},
+    {c:"铃",py:"ling2",wx:"金",m:"铃声清脆，悦耳动听",t:["文雅","温婉"],s:"",st:10,g:"n"},
+    // ===== 木 =====
+    {c:"松",py:"song1",wx:"木",m:"松柏常青，坚贞高洁",t:["自然","花木"],s:"",st:8,g:"n"},
+    {c:"柏",py:"bai3",wx:"木",m:"松柏长青，坚毅不拔",t:["自然"],s:"",st:9,g:"n"},
+    {c:"桐",py:"tong2",wx:"木",m:"梧桐高洁，凤栖于桐",t:["自然"],s:"",st:10,g:"n"},
+    {c:"梓",py:"zi3",wx:"木",m:"梓树，桑梓故里",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"楠",py:"nan2",wx:"木",m:"楠木，贵重温良",t:["自然"],s:"",st:13,g:"n"},
+    {c:"林",py:"lin2",wx:"木",m:"树林，茂盛成材",t:["自然"],s:"",st:8,g:"n"},
+    {c:"森",py:"sen1",wx:"木",m:"森林，繁盛兴旺",t:["自然"],s:"",st:12,g:"n"},
+    {c:"柯",py:"ke1",wx:"木",m:"枝柯，堂堂正正",t:["文雅"],s:"",st:9,g:"n"},
+    {c:"枫",py:"feng1",wx:"木",m:"枫叶如火，热烈赤诚",t:["自然"],s:"",st:8,g:"n"},
+    {c:"柳",py:"liu3",wx:"木",m:"柳树，柔美飘逸",t:["自然","温婉"],s:"",st:9,g:"f"},
+    {c:"桓",py:"huan2",wx:"木",m:"桓表，威武雄壮",t:["刚健"],s:"",st:10,g:"m"},
+    {c:"栩",py:"xu3",wx:"木",m:"栩栩如生，灵动传神",t:["文雅"],s:"",st:10,g:"n"},
+    {c:"楷",py:"kai3",wx:"木",m:"楷模，端正表率",t:["文雅"],s:"",st:13,g:"n"},
+    {c:"梧",py:"wu2",wx:"木",m:"梧桐，高洁挺拔",t:["自然"],s:"",st:11,g:"n"},
+    {c:"槿",py:"jin3",wx:"木",m:"木槿，坚韧生生不息",t:["花木","温婉"],s:"",st:15,g:"f"},
+    {c:"樱",py:"ying1",wx:"木",m:"樱花，烂漫美好",t:["花木","温婉"],s:"",st:15,g:"f"},
+    {c:"棠",py:"tang2",wx:"木",m:"海棠，俊逸清雅",t:["花木"],s:"",st:12,g:"n"},
+    {c:"榕",py:"rong2",wx:"木",m:"榕树，繁茂庇荫",t:["自然"],s:"",st:14,g:"n"},
+    {c:"蕙",py:"hui4",wx:"木",m:"蕙兰，芳洁高雅",t:["花木","温婉"],s:"",st:15,g:"f"},
+    {c:"芷",py:"zhi3",wx:"木",m:"白芷，香草幽芳",t:["花木","文雅"],s:"",st:7,g:"n"},
+    {c:"若",py:"ruo4",wx:"木",m:"上善若水，灵秀安然",t:["文雅"],s:"《道德经》：上善若水",st:8,g:"n"},
+    {c:"芊",py:"qian1",wx:"木",m:"草木茂盛，生机盎然",t:["花木","温婉"],s:"",st:6,g:"f"},
+    {c:"芳",py:"fang1",wx:"木",m:"芬芳美好，流芳百世",t:["花木","温婉"],s:"",st:7,g:"f"},
+    {c:"英",py:"ying1",wx:"木",m:"英华英才，卓尔不群",t:["刚健","文雅"],s:"",st:8,g:"n"},
+    {c:"茉",py:"mo4",wx:"木",m:"茉莉，素雅芬芳",t:["花木","温婉"],s:"",st:8,g:"f"},
+    {c:"莉",py:"li4",wx:"木",m:"茉莉，清芬怡人",t:["花木","温婉"],s:"",st:10,g:"f"},
+    {c:"萱",py:"xuan1",wx:"木",m:"萱草，忘忧安康",t:["花木","温婉"],s:"",st:12,g:"f"},
+    {c:"薇",py:"wei1",wx:"木",m:"蔷薇，芳草葳蕤",t:["花木","温婉"],s:"",st:16,g:"f"},
+    {c:"蓉",py:"rong2",wx:"木",m:"芙蓉，容光焕发",t:["花木","温婉"],s:"",st:13,g:"f"},
+    {c:"莲",py:"lian2",wx:"木",m:"莲花，出淤泥而不染",t:["花木","文雅"],s:"",st:10,g:"n"},
+    {c:"荷",py:"he2",wx:"木",m:"荷花，清雅高洁",t:["花木","文雅"],s:"",st:10,g:"n"},
+    {c:"茂",py:"mao4",wx:"木",m:"茂盛，丰茂兴旺",t:["自然"],s:"",st:8,g:"n"},
+    {c:"荣",py:"rong2",wx:"木",m:"繁荣，荣耀光辉",t:["吉庆"],s:"",st:9,g:"n"},
+    {c:"艺",py:"yi4",wx:"木",m:"才艺，德艺双馨",t:["文雅"],s:"",st:4,g:"n"},
+    {c:"芬",py:"fen1",wx:"木",m:"芬芳，馨香远播",t:["花木","温婉"],s:"",st:7,g:"f"},
+    {c:"艾",py:"ai4",wx:"木",m:"艾草，少艾美好",t:["花木"],s:"",st:5,g:"n"},
+    {c:"蔚",py:"wei4",wx:"木",m:"蔚蓝，蔚然成风",t:["自然"],s:"",st:14,g:"n"},
+    {c:"菁",py:"jing1",wx:"木",m:"菁华，草木茂盛",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"芙",py:"fu2",wx:"木",m:"芙蓉，清水出芙蓉",t:["花木","温婉"],s:"",st:7,g:"f"},
+    {c:"芸",py:"yun2",wx:"木",m:"芸草，耕耘书香",t:["花木","文雅"],s:"",st:7,g:"n"},
+    {c:"芯",py:"xin1",wx:"木",m:"花芯，核心珍贵",t:["文雅"],s:"",st:7,g:"n"},
+    {c:"苗",py:"miao2",wx:"木",m:"幼苗，希望茁壮",t:["自然"],s:"",st:8,g:"n"},
+    {c:"苏",py:"su1",wx:"木",m:"苏醒，复苏新生",t:["文雅"],s:"",st:7,g:"n"},
+    {c:"杏",py:"xing4",wx:"木",m:"杏花，春色满园",t:["花木","温婉"],s:"",st:7,g:"f"},
+    {c:"桃",py:"tao2",wx:"木",m:"桃花，灼灼其华",t:["花木","温婉"],s:"",st:10,g:"f"},
+    {c:"楚",py:"chu3",wx:"木",m:"楚楚，清晰俊秀",t:["文雅"],s:"",st:13,g:"n"},
+    {c:"栋",py:"dong4",wx:"木",m:"栋梁，堪当大任",t:["刚健"],s:"",st:9,g:"m"},
+    {c:"桂",py:"gui4",wx:"木",m:"桂树，蟾宫折桂",t:["花木"],s:"",st:10,g:"n"},
+    {c:"桦",py:"hua4",wx:"木",m:"桦树，挺拔秀丽",t:["自然"],s:"",st:10,g:"n"},
+    {c:"杉",py:"shan1",wx:"木",m:"杉树，笔直挺拔",t:["自然"],s:"",st:7,g:"n"},
+    {c:"蕾",py:"lei3",wx:"木",m:"花蕾，含苞待放",t:["花木","温婉"],s:"",st:16,g:"f"},
+    {c:"蕊",py:"rui3",wx:"木",m:"花蕊，芳心柔美",t:["花木","温婉"],s:"",st:15,g:"f"},
+    {c:"菲",py:"fei1",wx:"木",m:"芳菲，花草繁美",t:["花木","温婉"],s:"",st:11,g:"f"},
+    {c:"芃",py:"peng2",wx:"木",m:"草木茂盛，生机勃勃",t:["花木"],s:"",st:6,g:"n"},
+    {c:"菡",py:"han4",wx:"木",m:"菡萏，荷花亭亭",t:["花木","温婉"],s:"",st:11,g:"f"},
+    {c:"竹",py:"zhu2",wx:"木",m:"竹子，高风亮节",t:["花木"],s:"",st:6,g:"n"},
+    {c:"筠",py:"yun2",wx:"木",m:"竹皮，翠竹清雅",t:["花木"],s:"",st:12,g:"n"},
+    {c:"琴",py:"qin2",wx:"木",m:"琴瑟，雅乐和鸣",t:["文雅"],s:"",st:12,g:"n"},
+    {c:"棋",py:"qi2",wx:"木",m:"棋艺，博弈明智",t:["文雅"],s:"",st:12,g:"n"},
+    {c:"策",py:"ce4",wx:"木",m:"策略，鞭策奋进",t:["智慧"],s:"",st:12,g:"n"},
+    {c:"杰",py:"jie2",wx:"木",m:"杰出，卓越不凡",t:["志向"],s:"",st:8,g:"m"},
+    {c:"彬",py:"bin1",wx:"木",m:"文质彬彬，温文尔雅",t:["文雅"],s:"",st:11,g:"m"}
+  ,
+    // ===== 水 =====
+    {c:"江",py:"jiang1",wx:"水",m:"江河，宏大奔流",t:["自然","山水"],s:"",st:6,g:"n"},
+    {c:"河",py:"he2",wx:"水",m:"河川，源远流长",t:["自然"],s:"",st:8,g:"n"},
+    {c:"海",py:"hai3",wx:"水",m:"大海，宽广包容",t:["自然"],s:"",st:10,g:"n"},
+    {c:"湖",py:"hu2",wx:"水",m:"湖泊，宁静致远",t:["自然"],s:"",st:12,g:"n"},
+    {c:"洋",py:"yang2",wx:"水",m:"海洋，广博浩瀚",t:["自然"],s:"",st:9,g:"n"},
+    {c:"泽",py:"ze2",wx:"水",m:"恩泽，光泽润物",t:["文雅"],s:"",st:8,g:"n"},
+    {c:"涛",py:"tao1",wx:"水",m:"波涛，壮阔澎湃",t:["自然","刚健"],s:"",st:10,g:"m"},
+    {c:"波",py:"bo1",wx:"水",m:"波澜，灵动不息",t:["自然"],s:"",st:8,g:"n"},
+    {c:"浪",py:"lang4",wx:"水",m:"波浪，潇洒豪放",t:["自然"],s:"",st:10,g:"m"},
+    {c:"浩",py:"hao4",wx:"水",m:"浩大，浩然正气",t:["刚健","文雅"],s:"",st:10,g:"m"},
+    {c:"瀚",py:"han4",wx:"水",m:"浩瀚，广博无垠",t:["自然","刚健"],s:"",st:19,g:"m"},
+    {c:"渊",py:"yuan1",wx:"水",m:"渊深，学识渊博",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"溪",py:"xi1",wx:"水",m:"溪流，清澈灵动",t:["自然"],s:"",st:13,g:"n"},
+    {c:"澜",py:"lan2",wx:"水",m:"波澜，壮阔锦绣",t:["自然","文雅"],s:"",st:15,g:"n"},
+    {c:"清",py:"qing1",wx:"水",m:"清澈，清正廉洁",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"澈",py:"che4",wx:"水",m:"清澈，澄明透亮",t:["文雅"],s:"",st:15,g:"n"},
+    {c:"沁",py:"qin4",wx:"水",m:"沁润，清新入心",t:["文雅"],s:"",st:7,g:"n"},
+    {c:"沐",py:"mu4",wx:"水",m:"沐浴，润泽身心",t:["文雅"],s:"",st:7,g:"n"},
+    {c:"润",py:"run4",wx:"水",m:"温润，恩泽丰润",t:["文雅"],s:"",st:10,g:"n"},
+    {c:"涵",py:"han2",wx:"水",m:"涵养，包容海涵",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"淑",py:"shu1",wx:"水",m:"淑女，贤淑温良",t:["温婉"],s:"",st:11,g:"f"},
+    {c:"洁",py:"jie2",wx:"水",m:"纯洁，高洁清廉",t:["文雅"],s:"",st:9,g:"n"},
+    {c:"冰",py:"bing1",wx:"水",m:"冰雪，纯洁晶莹",t:["自然","文雅"],s:"",st:6,g:"n"},
+    {c:"霜",py:"shuang1",wx:"水",m:"霜华，高洁冷艳",t:["自然"],s:"",st:17,g:"n"},
+    {c:"雪",py:"xue3",wx:"水",m:"白雪，高洁纯净",t:["自然"],s:"",st:11,g:"n"},
+    {c:"雯",py:"wen2",wx:"水",m:"云纹，文采斐然",t:["文雅","温婉"],s:"",st:12,g:"f"},
+    {c:"雨",py:"yu3",wx:"水",m:"雨露，润泽万物",t:["自然"],s:"",st:8,g:"n"},
+    {c:"霖",py:"lin2",wx:"水",m:"甘霖，福泽绵长",t:["文雅","吉庆"],s:"",st:16,g:"n"},
+    {c:"露",py:"lu4",wx:"水",m:"露珠，晶莹剔透",t:["自然"],s:"",st:21,g:"n"},
+    {c:"霄",py:"xiao1",wx:"水",m:"云霄，高远凌云",t:["自然"],s:"",st:15,g:"n"},
+    {c:"霏",py:"fei1",wx:"水",m:"雨雪霏霏，温柔飘逸",t:["自然","温婉"],s:"",st:16,g:"f"},
+    {c:"潇",py:"xiao1",wx:"水",m:"潇洒，潇湘烟雨",t:["文雅"],s:"",st:14,g:"n"},
+    {c:"沛",py:"pei4",wx:"水",m:"充沛，丰沛充盈",t:["刚健","文雅"],s:"",st:7,g:"n"},
+    {c:"泉",py:"quan2",wx:"水",m:"泉水，源泉活水",t:["自然"],s:"",st:9,g:"n"},
+    {c:"浚",py:"jun4",wx:"水",m:"疏通，深远治理",t:["文雅"],s:"",st:10,g:"n"},
+    {c:"涓",py:"juan1",wx:"水",m:"涓涓细流，温润绵长",t:["自然","温婉"],s:"",st:10,g:"f"},
+    {c:"汐",py:"xi1",wx:"水",m:"潮汐，往复不息",t:["自然"],s:"",st:6,g:"n"},
+    {c:"泊",py:"bo2",wx:"水",m:"停泊，淡泊明志",t:["文雅"],s:"",st:8,g:"n"},
+    {c:"淼",py:"miao3",wx:"水",m:"水势浩大，浩瀚无际",t:["自然"],s:"",st:12,g:"n"},
+    {c:"滢",py:"ying2",wx:"水",m:"清澈，晶莹澄净",t:["文雅","温婉"],s:"",st:13,g:"f"},
+    {c:"漪",py:"yi1",wx:"水",m:"涟漪，微波荡漾",t:["文雅","温婉"],s:"",st:14,g:"f"},
+    {c:"洛",py:"luo4",wx:"水",m:"洛水，河洛文化",t:["文雅"],s:"",st:9,g:"n"},
+    {c:"湘",py:"xiang1",wx:"水",m:"湘江，楚地灵秀",t:["文雅"],s:"",st:12,g:"n"},
+    {c:"淇",py:"qi2",wx:"水",m:"淇水，诗经故地",t:["文雅"],s:"《诗经·卫风·淇奥》",st:11,g:"n"},
+    {c:"汝",py:"ru3",wx:"水",m:"汝水，温润清和",t:["文雅"],s:"",st:6,g:"n"},
+    {c:"淮",py:"huai2",wx:"水",m:"淮河，沉稳包容",t:["自然"],s:"",st:11,g:"n"},
+    {c:"汉",py:"han4",wx:"水",m:"汉水，星汉灿烂",t:["刚健"],s:"曹操《观沧海》：星汉灿烂",st:5,g:"m"},
+    {c:"湛",py:"zhan4",wx:"水",m:"湛蓝，精深澄明",t:["文雅"],s:"",st:12,g:"n"},
+    {c:"泓",py:"hong2",wx:"水",m:"水深而广，清泓澄澈",t:["文雅"],s:"",st:8,g:"n"},
+    {c:"汶",py:"wen4",wx:"水",m:"汶水，清流",t:["文雅"],s:"",st:7,g:"n"},
+    {c:"沧",py:"cang1",wx:"水",m:"沧海，壮阔深邃",t:["自然"],s:"",st:7,g:"n"},
+    {c:"淳",py:"chun2",wx:"水",m:"淳朴，厚道真诚",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"灏",py:"hao4",wx:"水",m:"水势无边，浩瀚广博",t:["自然"],s:"",st:24,g:"m"},
+    {c:"泱",py:"yang1",wx:"水",m:"泱泱，盛大开阔",t:["自然"],s:"",st:8,g:"n"},
+    {c:"澄",py:"cheng2",wx:"水",m:"澄澈，澄清明亮",t:["文雅"],s:"",st:15,g:"n"},
+    {c:"澹",py:"dan4",wx:"水",m:"淡泊，澹然自若",t:["文雅"],s:"",st:16,g:"n"},
+    {c:"萍",py:"ping2",wx:"水",m:"浮萍，萍水相逢",t:["花木","温婉"],s:"",st:11,g:"f"},
+    {c:"帆",py:"fan1",wx:"水",m:"风帆，扬帆远航",t:["志向"],s:"",st:6,g:"n"},
+    {c:"航",py:"hang2",wx:"水",m:"航行，扬帆远航",t:["志向"],s:"",st:10,g:"n"},
+    {c:"鸿",py:"hong2",wx:"水",m:"鸿雁，鸿运高飞",t:["志向"],s:"",st:11,g:"n"},
+    {c:"鹤",py:"he4",wx:"水",m:"仙鹤，高洁长寿",t:["文雅"],s:"",st:15,g:"n"},
+    {c:"鹏",py:"peng2",wx:"水",m:"大鹏，鹏程万里",t:["志向"],s:"《庄子·逍遥游》",st:13,g:"m"},
+    {c:"凤",py:"feng4",wx:"水",m:"凤凰，祥瑞和鸣",t:["文雅","温婉"],s:"",st:4,g:"f"},
+    {c:"鸣",py:"ming2",wx:"水",m:"鸣响，一鸣惊人",t:["志向"],s:"《史记》：不鸣则已，一鸣惊人",st:8,g:"n"},
+    {c:"闻",py:"wen2",wx:"水",m:"见闻，闻名遐迩",t:["文雅"],s:"",st:9,g:"n"},
+    {c:"文",py:"wen2",wx:"水",m:"文采，文明儒雅",t:["文雅"],s:"",st:4,g:"n"},
+    {c:"武",py:"wu3",wx:"水",m:"武勇，刚健有力",t:["刚健"],s:"",st:8,g:"m"},
+    {c:"斌",py:"bin1",wx:"水",m:"文武兼备，才华横溢",t:["文雅"],s:"",st:12,g:"m"},
+    {c:"华",py:"hua2",wx:"水",m:"华美，光彩照人",t:["文雅"],s:"",st:6,g:"n"},
+    {c:"兴",py:"xing1",wx:"水",m:"兴盛，振兴家业",t:["吉庆"],s:"",st:6,g:"n"},
+    {c:"福",py:"fu2",wx:"水",m:"福气，幸福美满",t:["吉庆"],s:"",st:13,g:"n"},
+    {c:"喜",py:"xi3",wx:"水",m:"欢喜，喜庆祥和",t:["吉庆"],s:"",st:12,g:"n"},
+    {c:"美",py:"mei3",wx:"水",m:"美好，美丽动人",t:["文雅","温婉"],s:"",st:9,g:"n"},
+    {c:"妍",py:"yan2",wx:"水",m:"妍丽，美好娇艳",t:["温婉"],s:"",st:7,g:"f"},
+    {c:"妙",py:"miao4",wx:"水",m:"巧妙，美妙绝伦",t:["文雅"],s:"",st:7,g:"n"},
+    {c:"佩",py:"pei4",wx:"水",m:"敬佩，佩玉君子",t:["文雅"],s:"",st:8,g:"n"},
+    {c:"博",py:"bo2",wx:"水",m:"渊博，博学多才",t:["智慧"],s:"",st:12,g:"n"},
+    {c:"学",py:"xue2",wx:"水",m:"学问，学无止境",t:["智慧"],s:"",st:8,g:"n"},
+    {c:"敏",py:"min3",wx:"水",m:"聪敏，敏捷勤勉",t:["智慧"],s:"",st:11,g:"n"},
+    {c:"慧",py:"hui4",wx:"水",m:"智慧，聪慧过人",t:["智慧"],s:"",st:15,g:"n"},
+    {c:"怀",py:"huai2",wx:"水",m:"胸怀，抱负远大",t:["文雅"],s:"",st:7,g:"n"},
+    {c:"慕",py:"mu4",wx:"水",m:"仰慕，思慕高洁",t:["文雅"],s:"",st:14,g:"n"},
+    {c:"望",py:"wang4",wx:"水",m:"期望，众望所归",t:["志向"],s:"",st:11,g:"n"},
+    {c:"希",py:"xi1",wx:"水",m:"希望，希冀美好",t:["文雅"],s:"",st:7,g:"n"},
+    {c:"弘",py:"hong2",wx:"水",m:"弘扬，宏大开阔",t:["刚健"],s:"",st:5,g:"m"},
+    {c:"名",py:"ming2",wx:"水",m:"名声，名望卓著",t:["志向"],s:"",st:6,g:"n"},
+    {c:"云",py:"yun2",wx:"水",m:"云彩，高远飘逸",t:["自然"],s:"",st:4,g:"n"},
+    {c:"霓",py:"ni2",wx:"水",m:"虹霓，绚丽多彩",t:["自然","温婉"],s:"",st:16,g:"f"},
+    {c:"霞",py:"xia2",wx:"水",m:"彩霞，绚烂美好",t:["自然","温婉"],s:"",st:17,g:"f"},
+    {c:"虹",py:"hong2",wx:"水",m:"彩虹，长虹贯日",t:["自然"],s:"",st:9,g:"n"},
+    {c:"风",py:"feng1",wx:"水",m:"风度，风采翩然",t:["文雅"],s:"",st:4,g:"n"},
+    {c:"冬",py:"dong1",wx:"水",m:"冬天，沉静蕴藏",t:["自然"],s:"",st:5,g:"n"},
+    {c:"碧",py:"bi4",wx:"水",m:"碧玉，碧波澄净",t:["自然","温婉"],s:"",st:14,g:"n"},
+    {c:"弦",py:"xian2",wx:"水",m:"琴弦，弦月清朗",t:["文雅"],s:"",st:8,g:"n"},
+    {c:"翰",py:"han4",wx:"水",m:"翰墨，文翰华章",t:["文雅"],s:"",st:16,g:"n"},
+    {c:"静",py:"jing4",wx:"水",m:"宁静，静女其姝",t:["文雅","温婉"],s:"《诗经·邶风·静女》",st:14,g:"f"},
+    {c:"慕",py:"mu4",wx:"水",m:"仰慕，思慕高洁",t:["文雅"],s:"",st:14,g:"n"}
+  ];  // 补充字库（火、土及通用），之后与主库合并
+  var CHARS2 = [
+    // ===== 火 =====
+    {c:"炎",py:"yan2",wx:"火",m:"炎炎，光明炽热",t:["刚健"],s:"",st:8,g:"n"},
+    {c:"焱",py:"yan4",wx:"火",m:"火光，炽烈旺盛",t:["刚健"],s:"",st:12,g:"m"},
+    {c:"灿",py:"can4",wx:"火",m:"灿烂，光辉夺目",t:["吉庆"],s:"",st:7,g:"n"},
+    {c:"炜",py:"wei3",wx:"火",m:"光明，炜煌闪耀",t:["文雅"],s:"",st:8,g:"n"},
+    {c:"烨",py:"ye4",wx:"火",m:"火光，灿烂辉煌",t:["文雅"],s:"",st:10,g:"n"},
+    {c:"煜",py:"yu4",wx:"火",m:"照耀，光耀明亮",t:["文雅"],s:"",st:13,g:"n"},
+    {c:"煊",py:"xuan1",wx:"火",m:"温暖，光明和煦",t:["文雅"],s:"",st:13,g:"n"},
+    {c:"炫",py:"xuan4",wx:"火",m:"光彩，炫丽夺目",t:["文雅"],s:"",st:9,g:"n"},
+    {c:"焕",py:"huan4",wx:"火",m:"焕发，神采奕奕",t:["吉庆"],s:"",st:11,g:"n"},
+    {c:"炳",py:"bing3",wx:"火",m:"光明，彪炳千古",t:["刚健"],s:"",st:9,g:"m"},
+    {c:"炽",py:"chi4",wx:"火",m:"炽热，热情饱满",t:["刚健"],s:"",st:9,g:"n"},
+    {c:"然",py:"ran2",wx:"火",m:"自然，坦然从容",t:["文雅"],s:"",st:12,g:"n"},
+    {c:"光",py:"guang1",wx:"火",m:"光明，荣耀辉煌",t:["吉庆"],s:"",st:6,g:"n"},
+    {c:"亮",py:"liang4",wx:"火",m:"明亮，响亮磊落",t:["吉庆"],s:"",st:9,g:"n"},
+    {c:"明",py:"ming2",wx:"火",m:"光明，明智通达",t:["文雅"],s:"",st:8,g:"n"},
+    {c:"昱",py:"yu4",wx:"火",m:"日光，明亮照耀",t:["文雅"],s:"",st:9,g:"n"},
+    {c:"晟",py:"sheng4",wx:"火",m:"光明，兴盛蓬勃",t:["吉庆"],s:"",st:10,g:"n"},
+    {c:"晖",py:"hui1",wx:"火",m:"阳光，光辉温暖",t:["文雅"],s:"",st:10,g:"n"},
+    {c:"曦",py:"xi1",wx:"火",m:"晨曦，初升日光",t:["文雅"],s:"",st:20,g:"n"},
+    {c:"曜",py:"yao4",wx:"火",m:"照耀，日月星辰",t:["刚健"],s:"",st:18,g:"m"},
+    {c:"晴",py:"qing2",wx:"火",m:"晴朗，和暖明媚",t:["自然","温婉"],s:"",st:12,g:"n"},
+    {c:"晶",py:"jing1",wx:"火",m:"晶莹，光明璀璨",t:["文雅"],s:"",st:12,g:"n"},
+    {c:"旭",py:"xu4",wx:"火",m:"旭日，朝气蓬勃",t:["刚健"],s:"",st:6,g:"m"},
+    {c:"旦",py:"dan4",wx:"火",m:"旦日，光明新始",t:["文雅"],s:"",st:5,g:"n"},
+    {c:"阳",py:"yang2",wx:"火",m:"阳光，阳刚明朗",t:["刚健"],s:"",st:6,g:"m"},
+    {c:"晨",py:"chen2",wx:"火",m:"清晨，朝气蓬勃",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"昭",py:"zhao1",wx:"火",m:"昭明，显著磊落",t:["文雅"],s:"",st:9,g:"n"},
+    {c:"皓",py:"hao4",wx:"火",m:"皓月，洁白明亮",t:["文雅"],s:"",st:12,g:"n"},
+    {c:"熹",py:"xi1",wx:"火",m:"光明，晨光熹微",t:["吉庆"],s:"",st:16,g:"n"},
+    {c:"昂",py:"ang1",wx:"火",m:"昂然，昂扬奋发",t:["刚健"],s:"",st:8,g:"m"},
+    {c:"昊",py:"hao4",wx:"火",m:"昊天，广大无垠",t:["刚健"],s:"",st:8,g:"m"},
+    {c:"昌",py:"chang1",wx:"火",m:"昌盛，繁荣兴旺",t:["吉庆"],s:"",st:8,g:"n"},
+    {c:"彤",py:"tong2",wx:"火",m:"红色，彤云霞光",t:["文雅","温婉"],s:"",st:7,g:"f"},
+    {c:"丹",py:"dan1",wx:"火",m:"丹心，赤诚热烈",t:["文雅"],s:"",st:4,g:"n"},
+    {c:"赫",py:"he4",wx:"火",m:"显赫，炽盛威仪",t:["刚健"],s:"",st:14,g:"m"},
+    {c:"耀",py:"yao4",wx:"火",m:"光耀，荣耀辉煌",t:["刚健"],s:"",st:20,g:"m"},
+    {c:"熙",py:"xi1",wx:"火",m:"光明和乐，熙熙融融",t:["吉庆"],s:"",st:14,g:"n"},
+    {c:"龙",py:"long2",wx:"火",m:"龙腾，祥瑞奋发",t:["志向"],s:"",st:5,g:"n"},
+    {c:"麟",py:"lin2",wx:"火",m:"麒麟，祥瑞仁厚",t:["吉庆"],s:"",st:23,g:"n"},
+    {c:"煌",py:"huang2",wx:"火",m:"辉煌，光明盛大",t:["吉庆"],s:"",st:13,g:"n"},
+    {c:"辉",py:"hui1",wx:"火",m:"光辉，荣耀闪耀",t:["吉庆"],s:"",st:12,g:"n"},
+    {c:"朗",py:"lang3",wx:"火",m:"晴朗，开朗豁达",t:["文雅"],s:"",st:10,g:"n"},
+    {c:"畅",py:"chang4",wx:"火",m:"畅通，舒畅欢快",t:["文雅"],s:"",st:8,g:"n"},
+    {c:"恬",py:"tian2",wx:"火",m:"恬静，安然自若",t:["文雅","温婉"],s:"",st:9,g:"f"},
+    {c:"卓",py:"zhuo2",wx:"火",m:"卓越，超群出众",t:["志向"],s:"",st:8,g:"m"},
+    {c:"俊",py:"jun4",wx:"火",m:"俊美，才智杰出",t:["文雅"],s:"",st:9,g:"m"},
+    {c:"哲",py:"zhe2",wx:"火",m:"哲理，贤哲明智",t:["智慧"],s:"",st:10,g:"n"},
+    {c:"知",py:"zhi1",wx:"火",m:"知识，知书达理",t:["智慧"],s:"",st:8,g:"n"},
+    {c:"志",py:"zhi4",wx:"火",m:"志向，意志坚定",t:["志向"],s:"",st:7,g:"n"},
+    {c:"振",py:"zhen4",wx:"火",m:"振作，振兴奋发",t:["刚健"],s:"",st:10,g:"m"},
+    {c:"端",py:"duan1",wx:"火",m:"端正，端庄持重",t:["品德"],s:"",st:14,g:"n"},
+    {c:"泰",py:"tai4",wx:"火",m:"安泰，国泰民安",t:["吉庆"],s:"",st:10,g:"n"},
+    {c:"乐",py:"le4",wx:"火",m:"快乐，喜乐安康",t:["吉庆"],s:"",st:5,g:"n"},
+    {c:"礼",py:"li3",wx:"火",m:"礼节，知礼守礼",t:["品德"],s:"",st:5,g:"n"},
+    {c:"智",py:"zhi4",wx:"火",m:"智慧，明智聪慧",t:["智慧"],s:"",st:12,g:"n"},
+    {c:"忠",py:"zhong1",wx:"火",m:"忠诚，忠心赤胆",t:["品德"],s:"",st:8,g:"m"},
+    {c:"悌",py:"ti4",wx:"火",m:"悌爱，敬爱兄长",t:["品德"],s:"",st:10,g:"n"},
+    {c:"让",py:"rang4",wx:"火",m:"谦让，礼让有度",t:["品德"],s:"",st:5,g:"n"},
+    {c:"传",py:"chuan2",wx:"火",m:"传承，传家继世",t:["文雅"],s:"",st:6,g:"n"},
+    {c:"长",py:"chang2",wx:"火",m:"长久，茁壮成长",t:["吉庆"],s:"",st:4,g:"n"},
+    {c:"达",py:"da2",wx:"火",m:"通达，达观豁达",t:["志向"],s:"",st:6,g:"n"},
+    {c:"通",py:"tong1",wx:"火",m:"通达，畅通无阻",t:["文雅"],s:"",st:10,g:"n"},
+    {c:"章",py:"zhang1",wx:"火",m:"文章，华章锦绣",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"晋",py:"jin4",wx:"火",m:"晋升，进取向上",t:["志向"],s:"",st:10,g:"n"},
+    {c:"鼎",py:"ding3",wx:"火",m:"鼎盛，鼎立天地",t:["志向"],s:"",st:12,g:"m"},
+    {c:"道",py:"dao4",wx:"火",m:"道理，大道至简",t:["文雅"],s:"",st:12,g:"n"},
+    {c:"良",py:"liang2",wx:"火",m:"善良，良好端正",t:["品德"],s:"",st:7,g:"n"},
+    {c:"德",py:"de2",wx:"火",m:"德行，品德高尚",t:["品德"],s:"",st:15,g:"n"},
+    {c:"穆",py:"mu4",wx:"火",m:"肃穆，和穆庄重",t:["文雅"],s:"",st:16,g:"n"},
+    {c:"鸾",py:"luan2",wx:"火",m:"鸾凤，祥瑞和鸣",t:["文雅","温婉"],s:"",st:11,g:"f"},
+    {c:"婷",py:"ting2",wx:"火",m:"婷婷，秀美端庄",t:["温婉"],s:"",st:12,g:"f"},
+    {c:"瑶",py:"yao2",wx:"火",m:"美玉，瑶池仙境",t:["温婉"],s:"",st:14,g:"f"},
+    {c:"灵",py:"ling2",wx:"火",m:"灵秀，机敏聪慧",t:["文雅"],s:"",st:7,g:"n"},
+    {c:"璇",py:"xuan2",wx:"火",m:"美玉，璇玑璀璨",t:["文雅","温婉"],s:"",st:15,g:"f"},
+    {c:"瑾",py:"jin3",wx:"火",m:"美玉，怀瑾握瑜",t:["文雅"],s:"《楚辞·九章》",st:15,g:"n"},
+    {c:"璐",py:"lu4",wx:"火",m:"美玉，光润华美",t:["文雅","温婉"],s:"",st:17,g:"f"},
+    {c:"天",py:"tian1",wx:"火",m:"天空，广大高远",t:["自然"],s:"",st:4,g:"n"},
+    {c:"旻",py:"min2",wx:"火",m:"秋空，天清气朗",t:["文雅"],s:"",st:8,g:"n"},
+    {c:"晗",py:"han2",wx:"火",m:"天将明，晨光初现",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"夏",py:"xia4",wx:"火",m:"夏天，华夏文明",t:["自然"],s:"",st:10,g:"n"},
+    {c:"晓",py:"xiao3",wx:"火",m:"拂晓，通晓明理",t:["文雅"],s:"",st:10,g:"n"},
+    {c:"晞",py:"xi1",wx:"火",m:"破晓，晨露未晞",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"丽",py:"li4",wx:"火",m:"美丽，秀丽端庄",t:["温婉"],s:"",st:7,g:"f"},
+    {c:"媛",py:"yuan4",wx:"火",m:"美女，名媛淑雅",t:["温婉"],s:"",st:12,g:"f"},
+    {c:"禄",py:"lu4",wx:"火",m:"福禄，俸禄丰盈",t:["吉庆"],s:"",st:12,g:"n"},
+    // ===== 土 =====
+    {c:"山",py:"shan1",wx:"土",m:"山岳，稳重可靠",t:["自然"],s:"",st:3,g:"n"},
+    {c:"岳",py:"yue4",wx:"土",m:"高山，岳立挺拔",t:["自然","刚健"],s:"",st:8,g:"m"},
+    {c:"峰",py:"feng1",wx:"土",m:"山峰，登临绝顶",t:["自然","刚健"],s:"",st:10,g:"n"},
+    {c:"岚",py:"lan2",wx:"土",m:"山岚，烟云雾气",t:["自然","温婉"],s:"",st:7,g:"f"},
+    {c:"岩",py:"yan2",wx:"土",m:"岩石，坚固刚毅",t:["刚健"],s:"",st:8,g:"m"},
+    {c:"岱",py:"dai4",wx:"土",m:"泰山，岱宗雄伟",t:["自然","刚健"],s:"",st:8,g:"m"},
+    {c:"峻",py:"jun4",wx:"土",m:"高峻，严峻挺拔",t:["刚健"],s:"",st:10,g:"m"},
+    {c:"巍",py:"wei1",wx:"土",m:"巍峨，高大雄伟",t:["刚健"],s:"",st:20,g:"m"},
+    {c:"岭",py:"ling3",wx:"土",m:"山岭，连绵起伏",t:["自然"],s:"",st:8,g:"n"},
+    {c:"城",py:"cheng2",wx:"土",m:"城池，坚不可摧",t:["刚健"],s:"",st:9,g:"m"},
+    {c:"坤",py:"kun1",wx:"土",m:"乾坤，厚德载物",t:["文雅"],s:"《周易》",st:8,g:"n"},
+    {c:"培",py:"pei2",wx:"土",m:"培育，培植成才",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"基",py:"ji1",wx:"土",m:"基石，根基稳固",t:["刚健"],s:"",st:11,g:"m"},
+    {c:"坚",py:"jian1",wx:"土",m:"坚固，坚毅不拔",t:["刚健"],s:"",st:7,g:"m"},
+    {c:"坦",py:"tan3",wx:"土",m:"坦荡，平顺开阔",t:["文雅"],s:"",st:8,g:"n"},
+    {c:"垚",py:"yao2",wx:"土",m:"山高土厚，稳固",t:["自然"],s:"",st:9,g:"n"},
+    {c:"磊",py:"lei3",wx:"土",m:"光明磊落，坦荡",t:["刚健"],s:"",st:15,g:"m"},
+    {c:"磐",py:"pan2",wx:"土",m:"磐石，坚定稳固",t:["刚健"],s:"",st:15,g:"m"},
+    {c:"硕",py:"shuo4",wx:"土",m:"丰硕，学识渊博",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"砚",py:"yan4",wx:"土",m:"砚台，翰墨书香",t:["文雅"],s:"",st:9,g:"n"},
+    {c:"石",py:"shi2",wx:"土",m:"石头，坚实刚毅",t:["刚健"],s:"",st:5,g:"m"},
+    {c:"玉",py:"yu4",wx:"土",m:"美玉，温润贵重",t:["文雅"],s:"",st:5,g:"n"},
+    {c:"璞",py:"pu2",wx:"土",m:"璞玉，返璞归真",t:["文雅"],s:"",st:16,g:"n"},
+    {c:"安",py:"an1",wx:"土",m:"平安，安宁顺遂",t:["吉庆"],s:"",st:6,g:"n"},
+    {c:"宇",py:"yu3",wx:"土",m:"宇宙，气宇轩昂",t:["文雅"],s:"",st:6,g:"n"},
+    {c:"宏",py:"hong2",wx:"土",m:"宏大，宽广开阔",t:["刚健"],s:"",st:7,g:"m"},
+    {c:"宥",py:"you4",wx:"土",m:"宽宥，包容大度",t:["文雅"],s:"",st:9,g:"n"},
+    {c:"宛",py:"wan3",wx:"土",m:"宛转，柔美温婉",t:["文雅","温婉"],s:"",st:8,g:"f"},
+    {c:"宜",py:"yi2",wx:"土",m:"适宜，和顺美好",t:["文雅"],s:"",st:8,g:"n"},
+    {c:"容",py:"rong2",wx:"土",m:"包容，从容大度",t:["文雅"],s:"",st:10,g:"n"},
+    {c:"峤",py:"qiao2",wx:"土",m:"山道，高峻挺拔",t:["自然"],s:"",st:9,g:"n"},
+    {c:"峥",py:"zheng1",wx:"土",m:"峥嵘，气宇不凡",t:["刚健"],s:"",st:9,g:"m"},
+    {c:"屿",py:"yu3",wx:"土",m:"岛屿，独立坚强",t:["自然"],s:"",st:6,g:"n"},
+    {c:"屹",py:"yi4",wx:"土",m:"屹立，坚定不动",t:["刚健"],s:"",st:6,g:"m"},
+    {c:"均",py:"jun1",wx:"土",m:"平均，均衡公正",t:["文雅"],s:"",st:7,g:"n"},
+    {c:"圣",py:"sheng4",wx:"土",m:"圣贤，崇高神圣",t:["文雅"],s:"",st:5,g:"n"},
+    {c:"峦",py:"luan2",wx:"土",m:"山峦，连绵壮美",t:["自然"],s:"",st:9,g:"n"},
+    {c:"岫",py:"xiu4",wx:"土",m:"峰峦，云岫出岫",t:["自然"],s:"",st:8,g:"n"},
+    {c:"嵩",py:"song1",wx:"土",m:"嵩山，中岳高峻",t:["自然"],s:"",st:13,g:"m"},
+    {c:"岑",py:"cen2",wx:"土",m:"小而高的山，寂静",t:["文雅"],s:"",st:7,g:"n"},
+    {c:"堂",py:"tang2",wx:"土",m:"堂堂，正大光明",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"逸",py:"yi4",wx:"土",m:"飘逸，安逸洒脱",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"轩",py:"xuan1",wx:"土",m:"轩昂，气宇不凡",t:["文雅"],s:"",st:7,g:"n"},
+    {c:"崇",py:"chong2",wx:"土",m:"崇高，尊崇敬仰",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"懿",py:"yi4",wx:"土",m:"懿德，美好贤淑",t:["文雅"],s:"",st:22,g:"n"},
+    {c:"勇",py:"yong3",wx:"土",m:"勇敢，勇毅向前",t:["刚健"],s:"",st:9,g:"m"},
+    {c:"雄",py:"xiong2",wx:"土",m:"雄伟，雄健有力",t:["刚健"],s:"",st:12,g:"m"},
+    {c:"伟",py:"wei3",wx:"土",m:"伟大，宏伟壮观",t:["刚健"],s:"",st:6,g:"m"},
+    {c:"远",py:"yuan3",wx:"土",m:"远大，志存高远",t:["志向"],s:"",st:7,g:"n"},
+    {c:"温",py:"wen1",wx:"土",m:"温和，温润如玉",t:["文雅","温婉"],s:"",st:12,g:"n"},
+    {c:"怡",py:"yi2",wx:"土",m:"怡然，和悦舒畅",t:["文雅","温婉"],s:"",st:8,g:"n"},
+    {c:"婉",py:"wan3",wx:"土",m:"婉约，柔美娴静",t:["温婉"],s:"",st:11,g:"f"},
+    {c:"恩",py:"en1",wx:"土",m:"恩情，知恩感恩",t:["品德"],s:"",st:10,g:"n"},
+    {c:"永",py:"yong3",wx:"土",m:"永远，恒久绵长",t:["吉庆"],s:"",st:5,g:"n"},
+    {c:"延",py:"yan2",wx:"土",m:"延续，绵延不绝",t:["吉庆"],s:"",st:6,g:"n"},
+    {c:"越",py:"yue4",wx:"土",m:"超越，卓越不凡",t:["志向"],s:"",st:12,g:"m"},
+    {c:"衡",py:"heng2",wx:"土",m:"权衡，均衡公正",t:["文雅"],s:"",st:16,g:"n"},
+    {c:"豫",py:"yu4",wx:"土",m:"安豫，愉悦和乐",t:["文雅"],s:"",st:15,g:"n"},
+    {c:"叶",py:"ye4",wx:"土",m:"叶子，枝繁叶茂",t:["自然"],s:"",st:5,g:"n"},
+    {c:"画",py:"hua4",wx:"土",m:"书画，画卷如诗",t:["文雅"],s:"",st:8,g:"n"},
+    {c:"墨",py:"mo4",wx:"土",m:"翰墨，书香雅韵",t:["文雅"],s:"",st:15,g:"n"},
+    {c:"音",py:"yin1",wx:"土",m:"音乐，音律和雅",t:["文雅"],s:"",st:9,g:"n"},
+    {c:"燕",py:"yan4",wx:"土",m:"燕子，春燕归巢",t:["自然","温婉"],s:"",st:16,g:"f"},
+    {c:"玥",py:"yue4",wx:"土",m:"神珠，美玉无瑕",t:["文雅","温婉"],s:"",st:8,g:"f"},
+    {c:"辰",py:"chen2",wx:"土",m:"星辰，时辰吉兆",t:["自然"],s:"",st:7,g:"n"},
+    {c:"晏",py:"yan4",wx:"土",m:"晏然，天清日晏",t:["文雅"],s:"",st:10,g:"n"}
+  ];  // 数字与排行（姓名中用作序齿/排行）
+  var CHARS3 = [
+    {c:"一",py:"yi1",wx:"水",m:"唯一，专一专注",t:["数字"],s:"河图：天一生水",st:1,g:"n"},
+    {c:"二",py:"er4",wx:"火",m:"成双，好事成双",t:["数字"],s:"河图：地二生火",st:2,g:"n"},
+    {c:"三",py:"san1",wx:"木",m:"三才，天地人和",t:["数字"],s:"河图：天三生木",st:3,g:"n"},
+    {c:"四",py:"si4",wx:"金",m:"四方，四平八稳",t:["数字"],s:"河图：地四生金",st:5,g:"n"},
+    {c:"五",py:"wu3",wx:"土",m:"五行，五福临门",t:["数字"],s:"河图：天五生土",st:4,g:"n"},
+    {c:"六",py:"liu4",wx:"水",m:"六合，顺遂通达",t:["数字"],s:"河图",st:4,g:"n"},
+    {c:"七",py:"qi1",wx:"火",m:"七星，璀璨如星",t:["数字"],s:"河图",st:2,g:"n"},
+    {c:"八",py:"ba1",wx:"木",m:"八方，八面玲珑",t:["数字"],s:"河图",st:2,g:"n"},
+    {c:"九",py:"jiu3",wx:"金",m:"九五，尊贵至极",t:["数字"],s:"河图",st:2,g:"n"},
+    {c:"十",py:"shi2",wx:"土",m:"十全，十全十美",t:["数字"],s:"河图",st:2,g:"n"},
+    {c:"百",py:"bai3",wx:"火",m:"百福，百事顺遂",t:["数字"],s:"",st:6,g:"n"},
+    {c:"千",py:"qian1",wx:"金",m:"千里，志在千里",t:["数字"],s:"",st:3,g:"n"},
+    {c:"万",py:"wan4",wx:"木",m:"万事，气象万千",t:["数字"],s:"",st:3,g:"n"},
+    {c:"双",py:"shuang1",wx:"金",m:"成双，好事成双",t:["数字"],s:"",st:4,g:"n"},
+    {c:"伯",py:"bo2",wx:"水",m:"伯仲，长兄表率",t:["排行"],s:"兄弟排行：伯仲叔季",st:7,g:"m"},
+    {c:"仲",py:"zhong4",wx:"火",m:"仲昆，次序居中",t:["排行"],s:"兄弟排行：伯仲叔季",st:6,g:"m"},
+    {c:"叔",py:"shu1",wx:"金",m:"叔季，排行第三",t:["排行"],s:"兄弟排行：伯仲叔季",st:8,g:"m"},
+    {c:"季",py:"ji4",wx:"木",m:"季子，排行最幼",t:["排行"],s:"兄弟排行：伯仲叔季",st:8,g:"n"},
+    {c:"元",py:"yuan2",wx:"木",m:"初始，元亨利贞",t:["吉庆","排行"],s:"《周易·乾》：元亨利贞",st:4,g:"n"},
+    {c:"亨",py:"heng1",wx:"水",m:"亨通，顺遂通达",t:["吉庆","排行"],s:"《周易·乾》：元亨利贞",st:7,g:"n"},
+    {c:"利",py:"li4",wx:"金",m:"锋利，利国安民",t:["吉庆","排行"],s:"《周易·乾》：元亨利贞",st:7,g:"n"},
+    {c:"贞",py:"zhen1",wx:"火",m:"坚贞，贞正不渝",t:["品德","排行"],s:"《周易·乾》：元亨利贞",st:6,g:"n"},
+    {c:"仁",py:"ren2",wx:"金",m:"仁爱，仁德宽厚",t:["品德","排行"],s:"儒家五常：仁义礼智信",st:4,g:"n"},
+    {c:"义",py:"yi4",wx:"木",m:"正义，有情有义",t:["品德","排行"],s:"儒家五常：仁义礼智信",st:3,g:"n"},
+    {c:"信",py:"xin4",wx:"金",m:"诚信，言而有信",t:["品德","排行"],s:"儒家五常：仁义礼智信",st:9,g:"n"},
+    {c:"恭",py:"gong1",wx:"木",m:"恭敬，谦恭有礼",t:["品德","排行"],s:"温良恭俭让",st:10,g:"n"},
+    {c:"俭",py:"jian3",wx:"木",m:"节俭，勤俭持家",t:["品德","排行"],s:"温良恭俭让",st:9,g:"n"},
+    // 通用常用字
+    {c:"青",py:"qing1",wx:"木",m:"青春，青翠常新",t:["自然"],s:"",st:8,g:"n"},
+    {c:"蓝",py:"lan2",wx:"木",m:"蓝天，蔚蓝开阔",t:["自然"],s:"",st:13,g:"n"},
+    {c:"紫",py:"zi3",wx:"金",m:"紫气东来，祥瑞",t:["自然","吉庆"],s:"",st:12,g:"f"},
+    {c:"翠",py:"cui4",wx:"金",m:"翠绿，青翠欲滴",t:["自然","温婉"],s:"",st:14,g:"f"},
+    {c:"秀",py:"xiu4",wx:"木",m:"秀美，优秀出众",t:["文雅"],s:"",st:7,g:"n"},
+    {c:"雅",py:"ya3",wx:"木",m:"雅致，文雅端庄",t:["文雅"],s:"",st:12,g:"n"},
+    {c:"娴",py:"xian2",wx:"木",m:"娴静，温雅淑女",t:["温婉"],s:"",st:10,g:"f"},
+    {c:"姝",py:"shu1",wx:"金",m:"静女其姝，美丽",t:["温婉"],s:"《诗经·邶风·静女》",st:9,g:"f"},
+    {c:"婧",py:"jing4",wx:"木",m:"纤美，才华出众",t:["温婉"],s:"",st:11,g:"f"},
+    {c:"婵",py:"chan2",wx:"金",m:"婵娟，美好圆满",t:["温婉"],s:"",st:11,g:"f"},
+    {c:"嫣",py:"yan1",wx:"土",m:"嫣然，笑靥如花",t:["温婉"],s:"",st:14,g:"f"},
+    {c:"倩",py:"qian4",wx:"金",m:"倩影，美好动人",t:["温婉"],s:"",st:10,g:"f"},
+    {c:"琦",py:"qi2",wx:"木",m:"美玉，奇特非凡",t:["文雅"],s:"",st:12,g:"n"},
+    {c:"珂",py:"ke1",wx:"木",m:"美玉，洁白无瑕",t:["文雅"],s:"",st:9,g:"n"},
+    {c:"璨",py:"can4",wx:"金",m:"璀璨，光辉灿烂",t:["吉庆"],s:"",st:17,g:"n"},
+    {c:"珍",py:"zhen1",wx:"金",m:"珍宝，珍贵难得",t:["吉庆"],s:"",st:9,g:"n"},
+    {c:"素",py:"su4",wx:"金",m:"朴素，素雅清新",t:["文雅"],s:"",st:10,g:"n"},
+    {c:"真",py:"zhen1",wx:"金",m:"真诚，纯真质朴",t:["品德"],s:"",st:10,g:"n"},
+    {c:"诚",py:"cheng2",wx:"金",m:"真诚，诚信立身",t:["品德"],s:"",st:8,g:"n"},
+    {c:"敬",py:"jing4",wx:"木",m:"恭敬，敬业乐群",t:["品德"],s:"",st:12,g:"n"},
+    {c:"谦",py:"qian1",wx:"木",m:"谦逊，虚怀若谷",t:["品德"],s:"",st:12,g:"n"},
+    {c:"正",py:"zheng4",wx:"金",m:"正直，堂堂正正",t:["品德"],s:"",st:5,g:"n"},
+    {c:"毅",py:"yi4",wx:"木",m:"坚毅，刚毅果敢",t:["刚健"],s:"",st:15,g:"m"},
+    {c:"强",py:"qiang2",wx:"木",m:"自强，强大有力",t:["刚健"],s:"",st:12,g:"m"},
+    {c:"健",py:"jian4",wx:"木",m:"健康，矫健有力",t:["吉庆"],s:"",st:10,g:"m"},
+    {c:"才",py:"cai2",wx:"金",m:"才华，才高八斗",t:["智慧"],s:"",st:3,g:"n"},
+    {c:"颖",py:"ying3",wx:"木",m:"聪颖，脱颖而出",t:["智慧"],s:"",st:13,g:"n"},
+    {c:"悟",py:"wu4",wx:"木",m:"领悟，慧心悟道",t:["智慧"],s:"",st:10,g:"n"},
+    {c:"聪",py:"cong1",wx:"金",m:"聪明，聪慧过人",t:["智慧"],s:"",st:15,g:"n"},
+    {c:"尚",py:"shang4",wx:"金",m:"崇尚，品行高尚",t:["文雅"],s:"",st:8,g:"n"},
+    {c:"高",py:"gao1",wx:"木",m:"高远，志存高远",t:["文雅"],s:"",st:10,g:"n"},
+    {c:"广",py:"guang3",wx:"木",m:"宽广，胸怀广阔",t:["刚健"],s:"",st:3,g:"n"},
+    {c:"成",py:"cheng2",wx:"金",m:"成就，马到成功",t:["志向"],s:"",st:6,g:"n"},
+    {c:"功",py:"gong1",wx:"木",m:"功业，建功立业",t:["志向"],s:"",st:5,g:"m"},
+    {c:"声",py:"sheng1",wx:"金",m:"声望，声名远播",t:["文雅"],s:"",st:7,g:"n"},
+    {c:"诗",py:"shi1",wx:"金",m:"诗意，诗书传家",t:["文雅"],s:"",st:8,g:"n"},
+    {c:"书",py:"shu1",wx:"金",m:"书卷，书香门第",t:["文雅"],s:"",st:4,g:"n"},
+    {c:"韵",py:"yun4",wx:"金",m:"韵律，韵味悠长",t:["文雅"],s:"",st:13,g:"n"},
+    {c:"箫",py:"xiao1",wx:"木",m:"箫声，雅乐清远",t:["文雅"],s:"",st:14,g:"n"},
+    {c:"笛",py:"di2",wx:"木",m:"笛声，清亮悠扬",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"穹",py:"qiong2",wx:"木",m:"苍穹，高远辽阔",t:["自然"],s:"",st:8,g:"n"},
+    {c:"星",py:"xing1",wx:"金",m:"星辰，闪耀明亮",t:["自然"],s:"",st:9,g:"n"},
+    {c:"月",py:"yue4",wx:"木",m:"明月，皎洁清朗",t:["自然"],s:"",st:4,g:"n"},
+    {c:"春",py:"chun1",wx:"木",m:"春天，生机盎然",t:["自然"],s:"",st:9,g:"n"},
+    {c:"秋",py:"qiu1",wx:"金",m:"秋天，丰收宁静",t:["自然"],s:"",st:9,g:"n"},
+    {c:"夕",py:"xi1",wx:"金",m:"夕阳，夕照柔美",t:["文雅"],s:"",st:3,g:"n"},
+    {c:"初",py:"chu1",wx:"金",m:"初始，不忘初心",t:["文雅"],s:"",st:7,g:"n"},
+    {c:"朝",py:"zhao1",wx:"金",m:"朝阳，朝气蓬勃",t:["文雅"],s:"",st:12,g:"n"},
+    {c:"勤",py:"qin2",wx:"木",m:"勤劳，天道酬勤",t:["品德"],s:"",st:13,g:"n"},
+    {c:"廉",py:"lian2",wx:"木",m:"廉洁，清廉正直",t:["品德"],s:"",st:13,g:"n"},
+    {c:"嘉",py:"jia1",wx:"木",m:"美好，嘉言懿行",t:["吉庆"],s:"",st:14,g:"n"},
+    {c:"佳",py:"jia1",wx:"木",m:"美好，佳音连连",t:["文雅","温婉"],s:"",st:8,g:"n"},
+    {c:"善",py:"shan4",wx:"金",m:"善良，上善若水",t:["品德"],s:"",st:12,g:"n"},
+    {c:"祥",py:"xiang2",wx:"金",m:"祥瑞，吉祥如意",t:["吉庆"],s:"",st:10,g:"n"},
+    {c:"吉",py:"ji2",wx:"木",m:"吉祥，吉人天相",t:["吉庆"],s:"",st:6,g:"n"},
+    {c:"庆",py:"qing4",wx:"木",m:"吉庆，普天同庆",t:["吉庆"],s:"",st:6,g:"n"},
+    {c:"贺",py:"he4",wx:"木",m:"祝贺，贺喜临门",t:["吉庆"],s:"",st:9,g:"n"},
+    {c:"欣",py:"xin1",wx:"木",m:"欣喜，欣欣向荣",t:["吉庆"],s:"",st:8,g:"n"},
+    {c:"悦",py:"yue4",wx:"金",m:"喜悦，和悦欢欣",t:["吉庆"],s:"",st:10,g:"n"},
+    {c:"康",py:"kang1",wx:"木",m:"健康，安康顺遂",t:["吉庆"],s:"",st:11,g:"n"},
+    {c:"宁",py:"ning2",wx:"火",m:"安宁，宁静致远",t:["吉庆","文雅"],s:"",st:5,g:"n"},
+    {c:"顺",py:"shun4",wx:"金",m:"顺利，顺遂如意",t:["吉庆"],s:"",st:9,g:"n"},
+    {c:"和",py:"he2",wx:"水",m:"和睦，平和谦逊",t:["品德"],s:"",st:8,g:"n"},
+    {c:"国",py:"guo2",wx:"木",m:"国家，家国情怀",t:["志向"],s:"",st:8,g:"n"},
+    {c:"邦",py:"bang1",wx:"水",m:"邦国，济世安邦",t:["志向"],s:"",st:6,g:"m"},
+    {c:"富",py:"fu4",wx:"水",m:"富有，富裕安康",t:["吉庆"],s:"",st:12,g:"n"},
+    {c:"贵",py:"gui4",wx:"木",m:"尊贵，高贵典雅",t:["吉庆"],s:"",st:9,g:"n"},
+    {c:"家",py:"jia1",wx:"木",m:"家庭，家风传承",t:["文雅"],s:"",st:10,g:"n"},
+    {c:"继",py:"ji4",wx:"木",m:"继承，继往开来",t:["文雅"],s:"",st:10,g:"n"},
+    {c:"承",py:"cheng2",wx:"金",m:"承担，承前启后",t:["文雅"],s:"",st:8,g:"n"},
+    {c:"克",py:"ke4",wx:"木",m:"克己，攻坚克难",t:["刚健"],s:"",st:7,g:"m"},
+    {c:"世",py:"shi4",wx:"金",m:"世代，济世安民",t:["文雅"],s:"",st:5,g:"n"},
+    {c:"盛",py:"sheng4",wx:"金",m:"兴盛，繁荣昌盛",t:["吉庆"],s:"",st:11,g:"n"},
+    {c:"新",py:"xin1",wx:"金",m:"崭新，日新其德",t:["文雅"],s:"",st:13,g:"n"},
+    {c:"梦",py:"meng4",wx:"木",m:"梦想，筑梦远航",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"乾",py:"qian2",wx:"木",m:"乾坤，乾健刚正",t:["刚健"],s:"《周易》",st:11,g:"m"},
+    {c:"恒",py:"heng2",wx:"水",m:"恒久，持之以恒",t:["志向"],s:"",st:9,g:"n"},
+    {c:"守",py:"shou3",wx:"金",m:"坚守，守拙抱朴",t:["品德"],s:"",st:6,g:"n"},
+    {c:"言",py:"yan2",wx:"木",m:"言语，言之有物",t:["文雅"],s:"",st:7,g:"n"},
+    {c:"语",py:"yu3",wx:"木",m:"语言，温言软语",t:["文雅"],s:"",st:9,g:"n"},
+    {c:"齐",py:"qi2",wx:"金",m:"齐整，见贤思齐",t:["文雅"],s:"《论语》：见贤思齐",st:6,g:"n"},
+    {c:"微",py:"wei1",wx:"水",m:"精微，见微知著",t:["文雅"],s:"",st:13,g:"n"},
+    {c:"玄",py:"xuan2",wx:"水",m:"玄妙，深邃幽远",t:["文雅"],s:"",st:5,g:"n"},
+    {c:"行",py:"xing2",wx:"水",m:"品行，身体力行",t:["品德"],s:"",st:6,g:"n"},
+    {c:"方",py:"fang1",wx:"水",m:"方正，端正有方",t:["品德"],s:"",st:4,g:"n"},
+    {c:"慎",py:"shen4",wx:"金",m:"谨慎，慎思明辨",t:["品德"],s:"",st:13,g:"n"},
+    {c:"端",py:"duan1",wx:"火",m:"端正，庄重有礼",t:["品德"],s:"",st:14,g:"n"},
+    {c:"锦",py:"jin3",wx:"金",m:"锦绣，前程似锦",t:["吉庆","文雅"],s:"",st:13,g:"n"}
+  ];
+  CHARS = CHARS.concat(CHARS2, CHARS3);
+
+  // ---------- 去重（保留先出现者） ----------
+  var seen = {}, unique = [];
+  for (var i = 0; i < CHARS.length; i++) {
+    var c = CHARS[i].c;
+    if (seen[c]) continue;
+    seen[c] = 1;
+    unique.push(CHARS[i]);
+  }
+  CHARS = unique;
+
+  // ---------- 天干地支与生肖 ----------
+  var GAN = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+  var ZHI = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+  var ZODIAC = ['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
+  // 干支五行（用于文化展示）
+  var GAN_WX = ['木','木','火','火','土','土','金','金','水','水'];
+  var ZHI_WX = ['水','土','木','木','土','火','火','土','金','金','土','水'];
+
+  // ---------- 常用姓氏笔画（简体，用于五格简化参考） ----------
+  var SURNAME_STROKES = {
+    '李':7,'王':4,'张':7,'刘':6,'陈':7,'杨':7,'黄':11,'赵':9,'吴':7,'周':8,
+    '徐':10,'孙':6,'马':3,'朱':6,'胡':9,'郭':10,'何':7,'高':10,'林':8,'罗':8,
+    '郑':8,'梁':11,'谢':12,'宋':7,'唐':10,'许':6,'韩':12,'冯':5,'邓':4,'曹':11,
+    '彭':12,'曾':12,'肖':7,'田':5,'董':12,'袁':10,'潘':15,'于':3,'蒋':12,'蔡':14,
+    '余':7,'杜':7,'叶':5,'程':12,'苏':7,'魏':17,'吕':6,'丁':2,'任':6,'沈':7,
+    '姚':9,'卢':5,'姜':9,'崔':11,'钟':9,'谭':14,'陆':7,'汪':7,'范':8,'金':8,
+    '石':5,'廖':14,'贾':10,'夏':10,'韦':4,'付':5,'方':4,'白':5,'邹':7,'孟':8,
+    '熊':14,'秦':10,'邱':8,'江':6,'尹':4,'薛':16,'闫':6,'段':9,'雷':13,'侯':9,
+    '龙':5,'史':5,'陶':10,'黎':15,'贺':9,'顾':10,'毛':4,'郝':9,'龚':11,'邵':7,
+    '万':3,'钱':10,'严':7,'覃':12,'武':8,'戴':17,'莫':10,'孔':4,'向':6,'常':11,
+    '汤':6,'温':12,'康':11,'施':9,'文':4,'牛':4,'樊':15,'葛':12,'邢':6,'花':7,
+    '苗':8,'宁':5,'柯':9,'房':8,'兰':5,'应':7,'管':14,'卞':4,'卜':2,'佘':7,
+    '游':12,'乔':6,'翟':14,'颜':15,'严':7,'秦':10,'程':12,'欧':8,'欧阳':16
+  };
+
+  // ---------- 诗词典故库 ----------
+  var ALLUSIONS = [
+    {name:'云帆',chars:['云','帆'],src:'李白《行路难》：长风破浪会有时，直挂云帆济沧海',m:'高远的志向与乘风破浪的勇气'},
+    {name:'北辰',chars:['北','辰'],src:'《论语·为政》：为政以德，譬如北辰，居其所而众星共之',m:'德高望重，众望所归'},
+    {name:'若水',chars:['若','水'],src:'《道德经》：上善若水，水善利万物而不争',m:'至善至柔，利他包容'},
+    {name:'望舒',chars:['望','舒'],src:'《楚辞·离骚》：前望舒使先驱兮（望舒为月神驾车者）',m:'光明前行，从容雅致'},
+    {name:'扶摇',chars:['扶','摇'],src:'《庄子·逍遥游》：抟扶摇而上者九万里',m:'大鹏展翅，志向高远'},
+    {name:'静姝',chars:['静','姝'],src:'《诗经·邶风·静女》：静女其姝',m:'娴静美好，温婉动人'},
+    {name:'嘉木',chars:['嘉','木'],src:'《楚辞·九章·橘颂》：后皇嘉树，橘徕服兮',m:'美好正直，德才兼备'},
+    {name:'乔木',chars:['乔','木'],src:'《诗经·小雅》：南有乔木，不可休思',m:'高大正直，堪为栋梁'},
+    {name:'徽音',chars:['徽','音'],src:'《诗经·大雅》：大姒嗣徽音',m:'美好的德行与名声'},
+    {name:'攸宁',chars:['攸','宁'],src:'《诗经·小雅》：君子攸宁',m:'安宁和乐，岁月静好'},
+    {name:'未央',chars:['未','央'],src:'《诗经·小雅·庭燎》：夜如何其？夜未央',m:'美好未尽，长久不息'},
+    {name:'怀瑾',chars:['怀','瑾'],src:'《楚辞·九章》：怀瑾握瑜兮，穷不知所示',m:'怀藏美玉，品德高洁'},
+    {name:'景行',chars:['景','行'],src:'《诗经·小雅》：高山仰止，景行行止',m:'德行高尚，为人景仰'},
+    {name:'思齐',chars:['思','齐'],src:'《论语·里仁》：见贤思齐焉，见不贤而内自省也',m:'见贤思齐，不断精进'},
+    {name:'致远',chars:['致','远'],src:'诸葛亮《诫子书》：非淡泊无以明志，非宁静无以致远',m:'宁静淡泊，志向远大'},
+    {name:'明德',chars:['明','德'],src:'《大学》：大学之道，在明明德',m:'弘扬光明正大的品德'},
+    {name:'一鸣',chars:['一','鸣'],src:'《史记·滑稽列传》：不鸣则已，一鸣惊人',m:'厚积薄发，一举成名'},
+    {name:'惊鸿',chars:['惊','鸿'],src:'曹植《洛神赋》：翩若惊鸿，婉若游龙',m:'身姿轻盈，惊艳动人'},
+    {name:'望岳',chars:['望','岳'],src:'杜甫《望岳》：会当凌绝顶，一览众山小',m:'志存高远，勇于攀登'},
+    {name:'守拙',chars:['守','拙'],src:'陶渊明《归园田居》：开荒南野际，守拙归园田',m:'质朴本真，不慕浮华'},
+    {name:'知白',chars:['知','白'],src:'《道德经》：知其白，守其黑，为天下式',m:'智慧内敛，大智若愚'},
+    {name:'星野',chars:['星','野'],src:'《滕王阁序》：星分翼轸，地接衡庐',m:'胸怀天地，气度不凡'},
+    {name:'清源',chars:['清','源'],src:'朱熹《观书有感》：问渠那得清如许？为有源头活水来',m:'思想清明，智慧常新'},
+    {name:'长风',chars:['长','风'],src:'李白《行路难》：长风破浪会有时',m:'乘风破浪，一往无前'},
+    {name:'兰舟',chars:['兰','舟'],src:'李清照《一剪梅》：轻解罗裳，独上兰舟',m:'清雅从容，随遇而安'},
+    {name:'望舒',chars:['望','舒'],src:'《楚辞·离骚》：前望舒使先驱兮',m:'月神驾车，光明前行'}
+  ];
+
+  // ---------- 字辈诗（家族同辈共用字） ----------
+  var ZIBEI_POEMS = [
+    {name:'儒家五常·传家',poem:'仁义礼智信，温良恭俭让；忠孝传家远，诗书继世长。',note:'以儒家德行排序，适合书香门第'},
+    {name:'孔氏字辈（选）',poem:'希言公彦承，弘闻贞尚胤；兴毓传继广，昭宪庆繁祥。',note:'孔、孟、颜、曾四姓共用字辈，此为其前十代'},
+    {name:'元亨利贞·家声',poem:'元亨利贞，克振家声；永锡尔类，长发其祥。',note:'取自《周易》语汇，庄重典雅'},
+    {name:'世泽绵长（自拟）',poem:'德泽绵延久，文明启后昆；诗书承祖训，兰桂自芳芬。',note:'示例：可自定义家族字辈诗'}
+  ];
+
+  // ---------- 不雅谐音检测（带声调，避免误报） ----------
+  var BAD_SYLLABLES = [
+    'shi3','si3','niao4','bing4','zang1','chun3','ai2','ku1','shuai1','fen2',
+    'bei1','chou2','hen4','tou1','pian4','zhai4','pin2','kun4','ku3','nan4',
+    'shang1','tong4','can3','can2','bai4','luan4','wu1','chou4','sao1','pi4',
+    'kuang2','yao1','sha3','dai1','ben4','chi1','que2','xia1','tu1','zei2',
+    'qiu2','lao2','bu4','kui4','hui3','nao3','nu4','ma4','hen3','du2',
+    'piao2','guai4','she2','xie1','zang4','gou3','e4','keng1'
+  ];
+
+  // ---------- 排行序列 ----------
+  var RANK_SEQUENCES = {
+    bozhong:'伯仲叔季',
+    yuanheng:'元亨利贞',
+    renyi:'仁义礼智信',
+    wenliang:'温良恭俭让',
+    zhongxiao:'孝悌忠信',
+    digits:'一二三四五六七八九十'
+  };
+
+  // ---------- 生肖取名习俗（民俗参考，非绝对） ----------
+  var ZODIAC_TIPS = {
+    '鼠':'宜用米、宀、口、艹、禾等部首（有食有家）；传统避午马相冲',
+    '牛':'宜用艹、宀、禾、辶等部首（有草有家）；传统避午马、未羊',
+    '虎':'宜用山、林、王、月、犭等部首（山中之王）；传统避申猴相冲',
+    '兔':'宜用艹、木、宀、彡等部首（有草有窝）；传统避酉鸡相冲',
+    '龙':'宜用氵、雨、王、大等部首（得水而兴）；传统避戌狗相冲',
+    '蛇':'宜用艹、虫、宀等部首（有穴有草）；传统避亥猪相冲',
+    '马':'宜用艹、木、宀、王等部首（有草有家）；传统避子鼠相冲',
+    '羊':'宜用艹、木、宀等部首（有草有家）；传统避丑牛相冲',
+    '猴':'宜用木、宀、王等部首（有山有林）；传统避寅虎相冲',
+    '鸡':'宜用米、豆、宀、禾等部首（有食有家）；传统避卯兔相冲',
+    '狗':'宜用艹、宀、亻等部首（有家有伴）；传统避辰龙相冲',
+    '猪':'宜用氵、宀、米、禾等部首（有水有食）；传统避巳蛇相冲'
+  };
+
+  // 典故/通用补充用字
+  var CHARS4 = [
+    {c:"北",py:"bei3",wx:"水",m:"北方，北斗指引",t:["自然"],s:"",st:5,g:"n"},
+    {c:"舒",py:"shu1",wx:"金",m:"舒展，从容自在",t:["文雅"],s:"",st:12,g:"n"},
+    {c:"扶",py:"fu2",wx:"木",m:"扶摇，扶助向上",t:["志向"],s:"",st:7,g:"n"},
+    {c:"摇",py:"yao2",wx:"火",m:"扶摇直上，凌云之志",t:["志向"],s:"",st:13,g:"n"},
+    {c:"乔",py:"qiao2",wx:"木",m:"乔木，高大正直",t:["自然"],s:"",st:6,g:"n"},
+    {c:"徽",py:"hui1",wx:"水",m:"徽音，美好德行",t:["文雅"],s:"",st:17,g:"n"},
+    {c:"攸",py:"you1",wx:"土",m:"攸宁，安和长久",t:["文雅"],s:"",st:7,g:"n"},
+    {c:"未",py:"wei4",wx:"土",m:"未央，美好未尽",t:["文雅"],s:"",st:5,g:"n"},
+    {c:"央",py:"yang1",wx:"土",m:"中央，中正不偏",t:["文雅"],s:"",st:5,g:"n"},
+    {c:"景",py:"jing3",wx:"木",m:"景行，光明景仰",t:["文雅"],s:"",st:12,g:"n"},
+    {c:"致",py:"zhi4",wx:"火",m:"致远，笃志而行",t:["志向"],s:"",st:10,g:"n"},
+    {c:"惊",py:"jing1",wx:"木",m:"惊鸿，惊艳绝伦",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"拙",py:"zhuo1",wx:"木",m:"守拙，质朴本真",t:["文雅"],s:"",st:8,g:"n"},
+    {c:"白",py:"bai2",wx:"水",m:"清白，纯洁明亮",t:["文雅"],s:"",st:5,g:"n"},
+    {c:"野",py:"ye3",wx:"土",m:"星野，天地辽阔",t:["自然"],s:"",st:11,g:"n"},
+    {c:"源",py:"yuan2",wx:"水",m:"源头，活水之源",t:["文雅"],s:"",st:13,g:"n"},
+    {c:"兰",py:"lan2",wx:"木",m:"兰花，君子之香",t:["花木"],s:"",st:5,g:"n"},
+    {c:"舟",py:"zhou1",wx:"金",m:"小舟，扬帆远航",t:["文雅"],s:"",st:6,g:"n"},
+    {c:"水",py:"shui3",wx:"水",m:"上善若水，润泽万物",t:["自然"],s:"",st:4,g:"n"},
+    {c:"思",py:"si1",wx:"金",m:"思考，思虑深远",t:["智慧"],s:"",st:9,g:"n"},
+    {c:"木",py:"mu4",wx:"木",m:"树木，生生不息",t:["自然"],s:"",st:4,g:"n"}
+  ];
+  CHARS = CHARS.concat(CHARS4);
+
+  // 扩充字库（第二批）
+  var CHARS5 = [
+    {c:"睿",py:"rui4",wx:"金",m:"睿智，通达明理",t:["智慧"],s:"",st:14,g:"n"},
+    {c:"锡",py:"xi1",wx:"金",m:"锡福，赐予恩泽",t:["文雅"],s:"",st:13,g:"n"},
+    {c:"铨",py:"quan2",wx:"金",m:"铨选，权衡明断",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"铂",py:"bo2",wx:"金",m:"白金，珍贵闪耀",t:["文雅"],s:"",st:10,g:"n"},
+    {c:"珀",py:"po4",wx:"金",m:"琥珀，晶莹温润",t:["文雅"],s:"",st:9,g:"n"},
+    {c:"琅",py:"lang2",wx:"金",m:"琳琅，美玉华彩",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"瑄",py:"xuan1",wx:"金",m:"玉璧，瑞玉",t:["文雅"],s:"",st:13,g:"n"},
+    {c:"瑀",py:"yu3",wx:"金",m:"美玉，温润",t:["文雅"],s:"",st:13,g:"n"},
+    {c:"珵",py:"cheng2",wx:"金",m:"美玉，珵美",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"珮",py:"pei4",wx:"金",m:"玉佩，君子之德",t:["文雅"],s:"",st:12,g:"f"},
+    {c:"铖",py:"cheng2",wx:"金",m:"纯金，刚正",t:["刚健"],s:"",st:11,g:"m"},
+    {c:"锟",py:"kun1",wx:"金",m:"锟铻，宝剑之名",t:["刚健"],s:"",st:13,g:"m"},
+    {c:"铸",py:"zhu4",wx:"金",m:"铸就，锤炼成器",t:["刚健"],s:"",st:12,g:"m"},
+    {c:"珠",py:"zhu1",wx:"金",m:"珍珠，珍贵圆润",t:["吉庆"],s:"",st:10,g:"f"},
+    {c:"绣",py:"xiu4",wx:"金",m:"锦绣，华美秀丽",t:["文雅"],s:"",st:10,g:"f"},
+    {c:"超",py:"chao1",wx:"金",m:"超越，超群出众",t:["志向"],s:"",st:12,g:"n"},
+    {c:"骏",py:"jun4",wx:"金",m:"骏马，卓越不凡",t:["志向"],s:"",st:10,g:"m"},
+    {c:"骁",py:"xiao1",wx:"金",m:"骁勇，矫健果敢",t:["刚健"],s:"",st:9,g:"m"},
+    {c:"川",py:"chuan1",wx:"金",m:"山川，百川归海",t:["自然"],s:"",st:3,g:"n"},
+    {c:"愉",py:"yu2",wx:"金",m:"愉快，和悦欢欣",t:["吉庆"],s:"",st:12,g:"n"},
+    {c:"翼",py:"yi4",wx:"金",m:"羽翼，展翅高飞",t:["志向"],s:"",st:17,g:"n"},
+    {c:"词",py:"ci2",wx:"金",m:"诗词，文采言辞",t:["文雅"],s:"",st:7,g:"n"},
+    {c:"宸",py:"chen2",wx:"金",m:"宸极，尊贵之居",t:["文雅"],s:"",st:10,g:"n"},
+    {c:"靖",py:"jing4",wx:"金",m:"靖安，安定平和",t:["文雅"],s:"",st:13,g:"n"},
+    {c:"歆",py:"xin1",wx:"金",m:"歆慕，欣喜向往",t:["文雅"],s:"",st:13,g:"f"},
+    {c:"玲",py:"ling2",wx:"金",m:"玲珑，精巧清脆",t:["文雅"],s:"",st:9,g:"f"},
+    {c:"珑",py:"long2",wx:"金",m:"玲珑，晶莹剔透",t:["文雅"],s:"",st:9,g:"f"},
+    {c:"琬",py:"wan3",wx:"金",m:"琬琰，美玉无瑕",t:["文雅"],s:"",st:12,g:"f"},
+    {c:"琰",py:"yan3",wx:"金",m:"美玉，光洁温润",t:["文雅"],s:"",st:12,g:"n"},
+    {c:"瑛",py:"ying1",wx:"金",m:"玉光，晶莹剔透",t:["文雅"],s:"",st:12,g:"f"},
+    {c:"环",py:"huan2",wx:"金",m:"玉环，圆满和顺",t:["文雅"],s:"",st:8,g:"f"},
+    {c:"斯",py:"si1",wx:"金",m:"斯文，清雅有礼",t:["文雅"],s:"",st:12,g:"n"},
+    {c:"汀",py:"ting1",wx:"水",m:"汀洲，水边清旷",t:["自然"],s:"",st:5,g:"n"},
+    {c:"涧",py:"jian4",wx:"水",m:"山涧，清流潺潺",t:["自然"],s:"",st:10,g:"n"},
+    {c:"浦",py:"pu3",wx:"水",m:"水滨，江浦开阔",t:["自然"],s:"",st:10,g:"n"},
+    {c:"滨",py:"bin1",wx:"水",m:"海滨，临水而居",t:["自然"],s:"",st:13,g:"n"},
+    {c:"洲",py:"zhou1",wx:"水",m:"沙洲，五洲四海",t:["自然"],s:"",st:9,g:"n"},
+    {c:"沚",py:"zhi3",wx:"水",m:"水中小洲，清雅",t:["自然"],s:"",st:7,g:"n"},
+    {c:"沂",py:"yi2",wx:"水",m:"沂水，清澈流长",t:["文雅"],s:"",st:7,g:"n"},
+    {c:"洺",py:"ming2",wx:"水",m:"水名，清澈明净",t:["文雅"],s:"",st:9,g:"n"},
+    {c:"沣",py:"feng1",wx:"水",m:"沣水，丰沛润泽",t:["文雅"],s:"",st:7,g:"n"},
+    {c:"淞",py:"song1",wx:"水",m:"淞江，吴淞烟波",t:["自然"],s:"",st:11,g:"n"},
+    {c:"淙",py:"cong2",wx:"水",m:"水声淙淙，清越",t:["自然"],s:"",st:11,g:"n"},
+    {c:"湄",py:"mei2",wx:"水",m:"水岸，湄水之畔",t:["自然"],s:"",st:12,g:"f"},
+    {c:"溟",py:"ming2",wx:"水",m:"溟海，浩瀚深邃",t:["自然"],s:"",st:13,g:"n"},
+    {c:"浥",py:"yi4",wx:"水",m:"润泽，朝雨浥尘",t:["文雅"],s:"王维《送元二使安西》：渭城朝雨浥轻尘",st:10,g:"n"},
+    {c:"霁",py:"ji4",wx:"水",m:"雨雪初晴，明朗",t:["自然"],s:"",st:14,g:"n"},
+    {c:"霈",py:"pei4",wx:"水",m:"甘霖，恩泽沛然",t:["吉庆"],s:"",st:15,g:"n"},
+    {c:"霭",py:"ai3",wx:"水",m:"云霭，烟霭朦胧",t:["自然"],s:"",st:19,g:"n"},
+    {c:"飞",py:"fei1",wx:"水",m:"飞翔，凌云飞扬",t:["志向"],s:"",st:3,g:"n"},
+    {c:"子",py:"zi3",wx:"水",m:"子嗣，才子风流",t:["文雅"],s:"",st:3,g:"n"},
+    {c:"霆",py:"ting2",wx:"水",m:"雷霆，威震四方",t:["刚健"],s:"",st:14,g:"m"},
+    {c:"曼",py:"man4",wx:"水",m:"曼妙，柔美多姿",t:["温婉"],s:"",st:11,g:"f"},
+    {c:"梅",py:"mei2",wx:"木",m:"梅花，傲雪凌霜",t:["花木"],s:"",st:11,g:"f"},
+    {c:"榆",py:"yu2",wx:"木",m:"榆树，坚忍不拔",t:["自然"],s:"",st:13,g:"n"},
+    {c:"槐",py:"huai2",wx:"木",m:"槐树，荫泽后辈",t:["自然"],s:"",st:13,g:"n"},
+    {c:"樟",py:"zhang1",wx:"木",m:"樟树，清香持久",t:["自然"],s:"",st:15,g:"n"},
+    {c:"萧",py:"xiao1",wx:"木",m:"萧然，洒脱从容",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"苍",py:"cang1",wx:"木",m:"苍翠，苍穹辽阔",t:["自然"],s:"",st:7,g:"n"},
+    {c:"茜",py:"qian4",wx:"木",m:"茜草，茜红明丽",t:["花木"],s:"",st:9,g:"f"},
+    {c:"莞",py:"wan3",wx:"木",m:"莞尔，微笑嫣然",t:["花木"],s:"",st:10,g:"f"},
+    {c:"茗",py:"ming2",wx:"木",m:"香茗，清茶雅韵",t:["文雅"],s:"",st:9,g:"n"},
+    {c:"蕴",py:"yun4",wx:"木",m:"蕴藏，底蕴深厚",t:["文雅"],s:"",st:15,g:"n"},
+    {c:"芝",py:"zhi1",wx:"木",m:"芝兰，玉树芬芳",t:["花木"],s:"",st:6,g:"n"},
+    {c:"蘅",py:"heng2",wx:"木",m:"杜蘅，香草幽远",t:["花木"],s:"",st:19,g:"n"},
+    {c:"葳",py:"wei1",wx:"木",m:"葳蕤，繁茂葳蕤",t:["花木"],s:"",st:12,g:"f"},
+    {c:"葆",py:"bao3",wx:"木",m:"永葆，初心不改",t:["吉庆"],s:"",st:12,g:"n"},
+    {c:"蔷",py:"qiang2",wx:"木",m:"蔷薇，芬芳娇艳",t:["花木"],s:"",st:14,g:"f"},
+    {c:"荃",py:"quan2",wx:"木",m:"荃草，香草蕙质",t:["花木"],s:"",st:9,g:"n"},
+    {c:"莘",py:"shen1",wx:"木",m:"莘莘，众多学子",t:["文雅"],s:"",st:10,g:"n"},
+    {c:"荀",py:"xun2",wx:"木",m:"香草，荀卿雅士",t:["文雅"],s:"",st:9,g:"n"},
+    {c:"树",py:"shu4",wx:"木",m:"树立，十年树木",t:["自然"],s:"",st:9,g:"n"},
+    {c:"权",py:"quan2",wx:"木",m:"权衡，通权达变",t:["文雅"],s:"",st:6,g:"n"},
+    {c:"桑",py:"sang1",wx:"木",m:"桑梓，故土情深",t:["自然"],s:"",st:10,g:"n"},
+    {c:"桥",py:"qiao2",wx:"木",m:"桥梁，桥梓连心",t:["自然"],s:"",st:10,g:"n"},
+    {c:"杭",py:"hang2",wx:"木",m:"远航，杭育奋发",t:["文雅"],s:"",st:8,g:"n"},
+    {c:"梁",py:"liang2",wx:"火",m:"栋梁，堪当重任",t:["刚健"],s:"",st:11,g:"m"},
+    {c:"雁",py:"yan4",wx:"木",m:"鸿雁，传书守信",t:["自然"],s:"",st:12,g:"n"},
+    {c:"忻",py:"xin1",wx:"木",m:"欣喜，欢欣鼓舞",t:["吉庆"],s:"",st:7,g:"n"},
+    {c:"皎",py:"jiao3",wx:"木",m:"皎洁，明月清辉",t:["自然"],s:"",st:11,g:"f"},
+    {c:"直",py:"zhi2",wx:"木",m:"正直，率直坦荡",t:["品德"],s:"",st:8,g:"n"},
+    {c:"笃",py:"du3",wx:"木",m:"笃定，笃学不倦",t:["品德"],s:"",st:9,g:"n"},
+    {c:"朴",py:"pu3",wx:"木",m:"质朴，返璞归真",t:["品德"],s:"",st:6,g:"n"},
+    {c:"凯",py:"kai3",wx:"木",m:"凯旋，胜利归来",t:["吉庆"],s:"",st:8,g:"m"},
+    {c:"芮",py:"rui4",wx:"木",m:"草初生，柔美新生",t:["花木"],s:"",st:7,g:"f"},
+    {c:"蓓",py:"bei4",wx:"木",m:"蓓蕾，含苞待放",t:["花木"],s:"",st:13,g:"f"},
+    {c:"萌",py:"meng2",wx:"木",m:"萌芽，生机初发",t:["自然"],s:"",st:11,g:"n"},
+    {c:"莎",py:"sha1",wx:"木",m:"莎草，细柔坚韧",t:["花木"],s:"",st:10,g:"f"},
+    {c:"菊",py:"ju2",wx:"木",m:"菊花，高洁隐逸",t:["花木"],s:"",st:11,g:"f"},
+    {c:"笙",py:"sheng1",wx:"木",m:"笙箫，雅乐清和",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"恪",py:"ke4",wx:"木",m:"恪守，敬慎笃行",t:["品德"],s:"",st:9,g:"m"},
+    {c:"恺",py:"kai3",wx:"木",m:"和乐，恺悌君子",t:["品德"],s:"",st:9,g:"m"},
+    {c:"忱",py:"chen2",wx:"木",m:"热忱，真诚恳切",t:["品德"],s:"",st:7,g:"n"},
+    {c:"昕",py:"xin1",wx:"火",m:"黎明，旦明将晓",t:["文雅"],s:"",st:8,g:"n"},
+    {c:"昀",py:"yun2",wx:"火",m:"日光，和煦温暖",t:["文雅"],s:"",st:8,g:"n"},
+    {c:"炘",py:"xin1",wx:"火",m:"炽盛，光热灼灼",t:["刚健"],s:"",st:8,g:"n"},
+    {c:"燚",py:"yi4",wx:"火",m:"火貌，炽烈光明",t:["刚健"],s:"",st:17,g:"m"},
+    {c:"灼",py:"zhuo2",wx:"火",m:"灼灼其华，明艳",t:["自然"],s:"《诗经》：桃之夭夭，灼灼其华",st:7,g:"n"},
+    {c:"烜",py:"xuan3",wx:"火",m:"烜赫，光明盛大",t:["刚健"],s:"",st:10,g:"m"},
+    {c:"昶",py:"chang3",wx:"火",m:"舒畅，长久通达",t:["文雅"],s:"",st:9,g:"n"},
+    {c:"旸",py:"yang2",wx:"火",m:"日出，晴朗和暖",t:["自然"],s:"",st:7,g:"n"},
+    {c:"隆",py:"long2",wx:"火",m:"兴隆，隆重昌盛",t:["吉庆"],s:"",st:11,g:"n"},
+    {c:"驰",py:"chi2",wx:"火",m:"驰骋，纵横奔放",t:["志向"],s:"",st:6,g:"n"},
+    {c:"骋",py:"cheng3",wx:"火",m:"驰骋，施展抱负",t:["志向"],s:"",st:10,g:"m"},
+    {c:"腾",py:"teng2",wx:"火",m:"腾飞，蒸蒸日上",t:["志向"],s:"",st:13,g:"n"},
+    {c:"翀",py:"chong1",wx:"火",m:"向上直飞，凌云",t:["志向"],s:"",st:10,g:"m"},
+    {c:"之",py:"zhi1",wx:"火",m:"文雅助词，气韵",t:["文雅"],s:"",st:3,g:"n"},
+    {c:"诺",py:"nuo4",wx:"火",m:"承诺，一诺千金",t:["品德"],s:"",st:10,g:"n"},
+    {c:"燊",py:"shen1",wx:"火",m:"炽盛，兴旺鼎盛",t:["吉庆"],s:"",st:16,g:"n"},
+    {c:"峙",py:"zhi4",wx:"土",m:"耸峙，屹立如山",t:["刚健"],s:"",st:9,g:"m"},
+    {c:"嵘",py:"rong2",wx:"土",m:"峥嵘，气宇不凡",t:["刚健"],s:"",st:12,g:"n"},
+    {c:"垣",py:"yuan2",wx:"土",m:"城垣，坚实厚重",t:["文雅"],s:"",st:9,g:"n"},
+    {c:"圭",py:"gui1",wx:"土",m:"圭臬，圭璋之德",t:["文雅"],s:"",st:6,g:"n"},
+    {c:"埙",py:"xun1",wx:"土",m:"陶埙，雅乐悠远",t:["文雅"],s:"",st:10,g:"n"},
+    {c:"岸",py:"an4",wx:"土",m:"江岸，伟岸挺拔",t:["自然"],s:"",st:8,g:"n"},
+    {c:"岐",py:"qi2",wx:"土",m:"岐山，岐黄之术",t:["文雅"],s:"",st:7,g:"n"},
+    {c:"维",py:"wei2",wx:"土",m:"思维，维系四方",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"亦",py:"yi4",wx:"土",m:"亦然，亦庄亦谐",t:["文雅"],s:"",st:6,g:"n"},
+    {c:"羽",py:"yu3",wx:"土",m:"羽翼，轻盈高远",t:["自然"],s:"",st:6,g:"n"},
+    {c:"翔",py:"xiang2",wx:"土",m:"翱翔，展翅高飞",t:["志向"],s:"",st:12,g:"n"},
+    {c:"域",py:"yu4",wx:"土",m:"领域，疆域广袤",t:["志向"],s:"",st:11,g:"n"}
+  ];
+  CHARS = CHARS.concat(CHARS5);
+
+  // 扩充字库（第三批·诗经楚辞用字）
+  var CHARS6 = [
+    {c:"采",py:"cai3",wx:"火",m:"采摘，文采斐然",t:["文雅"],s:"",st:8,g:"n"},
+    {c:"扬",py:"yang2",wx:"火",m:"飞扬，扬帆起航",t:["志向"],s:"",st:6,g:"n"},
+    {c:"琚",py:"ju1",wx:"金",m:"佩玉，琼琚华彩",t:["文雅"],s:"",st:12,g:"n"},
+    {c:"衿",py:"jin1",wx:"木",m:"衣襟，青青子衿",t:["文雅"],s:"《诗经·郑风·子衿》",st:9,g:"n"},
+    {c:"鹿",py:"lu4",wx:"木",m:"呦呦鹿鸣，和乐吉祥",t:["自然"],s:"《诗经·小雅·鹿鸣》",st:11,g:"n"},
+    {c:"甘",py:"gan1",wx:"木",m:"甘甜，甘棠遗爱",t:["自然"],s:"《诗经·召南·甘棠》",st:5,g:"n"},
+    {c:"驹",py:"ju1",wx:"火",m:"骏马，白驹过隙",t:["志向"],s:"《诗经·小雅·白驹》",st:8,g:"n"},
+    {c:"巧",py:"qiao3",wx:"木",m:"灵巧，巧笑倩兮",t:["文雅"],s:"《诗经·卫风·硕人》",st:5,g:"n"},
+    {c:"令",py:"ling4",wx:"火",m:"美好，令名远扬",t:["吉庆"],s:"",st:5,g:"n"},
+    {c:"仪",py:"yi2",wx:"木",m:"仪态，仪范端庄",t:["文雅"],s:"",st:5,g:"n"},
+    {c:"秉",py:"bing3",wx:"木",m:"秉持，秉德无私",t:["品德"],s:"《楚辞·九章·橘颂》",st:8,g:"n"},
+    {c:"君",py:"jun1",wx:"木",m:"君子，温润如玉",t:["文雅"],s:"",st:7,g:"n"},
+    {c:"如",py:"ru2",wx:"金",m:"如意，称心如意",t:["吉庆"],s:"",st:6,g:"n"},
+    {c:"桢",py:"zhen1",wx:"木",m:"桢干，国之栋梁",t:["刚健"],s:"《诗经·大雅·文王》",st:10,g:"m"}
+  ];
+  CHARS = CHARS.concat(CHARS6);
+
+  // 大气风格：给一批刚健/山水/天象字打上「大气」标签
+  var GRAND_CHARS = '山海剑龙鹏鸿峰岳川泽渊浩涛澜锋钧曦昊晟卓越超达通乾坤泰鼎桓栋梁凯航翼昂刚毅勇雄伟宏弘广强健克振盛兴昌隆磐磊岩屹崇巍岸国飞翔驰宇穹天云风霆霖霜雪星月朗皓瀚然志成功名恒远高松柏楠棠梅竹兰菊芝桂铮骏'.split('');
+  GRAND_CHARS.forEach(function (c) {
+    for (var i = 0; i < CHARS.length; i++) {
+      if (CHARS[i].c === c) { if (CHARS[i].t.indexOf('大气') < 0) CHARS[i].t.push('大气'); break; }
+    }
+  });
+
+  // 诗经/楚辞 典故扩充
+  ALLUSIONS = ALLUSIONS.concat([
+    {name:'采薇',chars:['采','薇'],src:'《诗经·小雅·采薇》：昔我往矣，杨柳依依',m:'坚守初心，归思绵绵'},
+    {name:'清扬',chars:['清','扬'],src:'《诗经·郑风·野有蔓草》：有美一人，清扬婉兮',m:'眉目清秀，神采飞扬'},
+    {name:'佩玉',chars:['佩','玉'],src:'《诗经·郑风·有女同车》：将翱将翔，佩玉琼琚',m:'君子如玉，德行高洁'},
+    {name:'琼琚',chars:['琼','琚'],src:'《诗经·郑风·有女同车》：佩玉琼琚',m:'美玉华彩，珍贵美好'},
+    {name:'子衿',chars:['子','衿'],src:'《诗经·郑风·子衿》：青青子衿，悠悠我心',m:'温润如玉，念念情深'},
+    {name:'鹿鸣',chars:['鹿','鸣'],src:'《诗经·小雅·鹿鸣》：呦呦鹿鸣，食野之苹',m:'宾主尽欢，和乐吉祥'},
+    {name:'甘棠',chars:['甘','棠'],src:'《诗经·召南·甘棠》：蔽芾甘棠，勿翦勿伐',m:'德泽绵长，受人爱戴'},
+    {name:'白驹',chars:['白','驹'],src:'《诗经·小雅·白驹》：皎皎白驹，在彼空谷',m:'珍惜时光，贤才难得'},
+    {name:'巧倩',chars:['巧','倩'],src:'《诗经·卫风·硕人》：巧笑倩兮，美目盼兮',m:'巧笑嫣然，明眸善睐'},
+    {name:'凯风',chars:['凯','风'],src:'《诗经·邶风·凯风》：凯风自南，吹彼棘心',m:'和暖南风，感念亲恩'},
+    {name:'维翰',chars:['维','翰'],src:'《诗经·大雅·文王有声》：四方攸同，王后维翰',m:'国之栋梁，堪当大任'},
+    {name:'令仪',chars:['令','仪'],src:'《诗经·小雅·湛露》：岂弟君子，莫不令仪',m:'风度翩翩，仪态美好'},
+    {name:'静嘉',chars:['静','嘉'],src:'《诗经·大雅·既醉》：笾豆静嘉',m:'洁净美好，安和吉祥'},
+    {name:'维桢',chars:['维','桢'],src:'《诗经·大雅·文王》：王国克生，维周之桢',m:'国之桢干，栋梁之才'},
+    {name:'如玉',chars:['如','玉'],src:'《诗经·秦风·小戎》：言念君子，温其如玉',m:'君子温润，如玉无瑕'},
+    {name:'秉德',chars:['秉','德'],src:'《楚辞·九章·橘颂》：秉德无私，参天地兮',m:'秉持德行，无私坦荡'},
+    {name:'湘君',chars:['湘','君'],src:'《楚辞·九歌·湘君》',m:'湘水之神，高洁悠远'},
+    {name:'沧浪',chars:['沧','浪'],src:'《楚辞·渔父》：沧浪之水清兮，可以濯吾缨',m:'清浊自守，超然洒脱'}
+  ]);
+
+  // 开屏随机用常见姓氏
+  var GRAND_SURNAMES = ['王','李','张','刘','陈','杨','赵','周','吴','徐','孙','朱','胡','郭','何','林','罗','郑','梁','谢','韩','冯','曹','彭','曾','董','袁','潘','蒋','蔡','余','杜','程','苏','魏','吕','任','沈','姚','姜','崔','谭','陆','范','金','石','贾','夏','方','白','邹','孟','熊','秦','邱','江','薛','段','雷','侯','陶','黎','贺','顾','毛','郝','龚','邵','钱','严','武','戴','莫','孔','向','常','汤','温','康','施','文','牛','樊','葛','花','苗','柯','房','兰','游','乔','颜'];
+
+  // 扩充字库（第四批·历史字号用字）
+  var CHARS7 = [
+    {c:"仙",py:"xian1",wx:"金",m:"仙风道骨，飘逸出尘",t:["文雅"],s:"",st:5,g:"n"},
+    {c:"公",py:"gong1",wx:"木",m:"公正，奉公守节",t:["品德"],s:"",st:4,g:"n"},
+    {c:"建",py:"jian4",wx:"木",m:"建立，建功立业",t:["志向"],s:"",st:8,g:"m"},
+    {c:"东",py:"dong1",wx:"木",m:"东方，旭日东升",t:["自然"],s:"",st:5,g:"n"},
+    {c:"香",py:"xiang1",wx:"木",m:"芳香，书香盈袖",t:["花木"],s:"",st:9,g:"n"},
+    {c:"卿",py:"qing1",wx:"木",m:"卿相，才俊之士",t:["文雅"],s:"",st:10,g:"n"},
+    {c:"太",py:"tai4",wx:"火",m:"太极，太和之气",t:["文雅"],s:"",st:4,g:"n"},
+    {c:"孔",py:"kong3",wx:"木",m:"孔道，通明达理",t:["文雅"],s:"",st:4,g:"n"},
+    {c:"允",py:"yun3",wx:"土",m:"允诺，公允明达",t:["品德"],s:"",st:4,g:"n"},
+    {c:"厚",py:"hou4",wx:"水",m:"敦厚，厚德载物",t:["品德"],s:"",st:9,g:"n"},
+    {c:"牧",py:"mu4",wx:"木",m:"牧野，牧民一方",t:["志向"],s:"",st:8,g:"m"},
+    {c:"得",py:"de2",wx:"火",m:"得道，得心应手",t:["吉庆"],s:"",st:11,g:"n"},
+    {c:"谋",py:"mou2",wx:"火",m:"谋略，深谋远虑",t:["智慧"],s:"",st:11,g:"m"},
+    {c:"瞻",py:"zhan1",wx:"火",m:"瞻望，高瞻远瞩",t:["志向"],s:"",st:18,g:"n"},
+    {c:"幼",py:"you4",wx:"土",m:"幼学，少怀壮志",t:["文雅"],s:"",st:5,g:"n"},
+    {c:"节",py:"jie2",wx:"木",m:"节操，高风亮节",t:["品德"],s:"",st:5,g:"n"},
+    {c:"五",py:"wu3",wx:"土",m:"五行，五福临门",t:["数字"],s:"",st:4,g:"n"},
+    {c:"士",py:"shi4",wx:"金",m:"士人，名士风骨",t:["文雅"],s:"",st:3,g:"n"},
+    {c:"起",py:"qi3",wx:"木",m:"起航，崛起奋发",t:["志向"],s:"",st:10,g:"m"},
+    {c:"符",py:"fu2",wx:"木",m:"符节，信而有征",t:["文雅"],s:"",st:11,g:"n"},
+    {c:"涣",py:"huan4",wx:"水",m:"涣然，冰释焕发",t:["文雅"],s:"",st:10,g:"n"},
+    {c:"摩",py:"mo2",wx:"水",m:"观摩，切磋琢磨",t:["文雅"],s:"",st:15,g:"n"},
+    {c:"诘",py:"jie2",wx:"金",m:"诘问，辨析明理",t:["文雅"],s:"",st:8,g:"n"},
+    {c:"由",py:"you2",wx:"土",m:"自由，由衷之言",t:["文雅"],s:"",st:5,g:"n"},
+    {c:"务",py:"wu4",wx:"水",m:"务实，务本求实",t:["品德"],s:"",st:5,g:"n"},
+    {c:"观",py:"guan1",wx:"木",m:"观览，达观通透",t:["文雅"],s:"",st:6,g:"n"},
+    {c:"介",py:"jie4",wx:"木",m:"耿介，介然自立",t:["品德"],s:"",st:4,g:"n"},
+    {c:"甫",py:"fu3",wx:"水",m:"甫始，大器初成",t:["文雅"],s:"",st:7,g:"n"},
+    {c:"襄",py:"xiang1",wx:"火",m:"襄阳，襄助成事",t:["志向"],s:"",st:17,g:"m"},
+    {c:"坡",py:"po1",wx:"土",m:"山坡，东坡风骨",t:["自然"],s:"",st:8,g:"n"},
+    {c:"放",py:"fang4",wx:"火",m:"放达，豪放洒脱",t:["文雅"],s:"",st:8,g:"n"},
+    {c:"翁",py:"weng1",wx:"土",m:"醉翁，老成持重",t:["文雅"],s:"",st:10,g:"n"},
+    {c:"升",py:"sheng1",wx:"金",m:"上升，如日之升",t:["志向"],s:"",st:4,g:"m"},
+    {c:"奉",py:"feng4",wx:"水",m:"奉行，克己奉公",t:["品德"],s:"",st:8,g:"n"},
+    {c:"先",py:"xian1",wx:"金",m:"先行，敢为人先",t:["志向"],s:"",st:6,g:"n"},
+    {c:"本",py:"ben3",wx:"木",m:"本真，不忘初心",t:["品德"],s:"",st:5,g:"n"},
+    {c:"孟",py:"meng4",wx:"水",m:"孟仲叔季，排行之长",t:["排行"],s:"",st:8,g:"n"}
+  ];
+  CHARS = CHARS.concat(CHARS7);
+  // 历史/小说风字号组合（开屏「直接随机」优先使用，全部为常用字）
+  var HISTORICAL = [
+    {name:'仙芝',chars:['仙','芝'],src:'唐末起义军领袖·王仙芝',m:'仙风道骨，如芝如兰'},
+    {name:'仲景',chars:['仲','景'],src:'医圣·张仲景',m:'悬壶济世，德被苍生'},
+    {name:'剑棠',chars:['剑','棠'],src:'《雪中悍刀行》·顾剑棠',m:'剑胆琴心，棠棣生辉'},
+    {name:'子昂',chars:['子','昂'],src:'唐诗人·陈子昂',m:'前不见古人，后不见来者'},
+    {name:'子龙',chars:['子','龙'],src:'三国名将·赵云',m:'一身是胆，常胜将军'},
+    {name:'云长',chars:['云','长'],src:'武圣·关羽',m:'义薄云天，忠义千秋'},
+    {name:'翼德',chars:['翼','德'],src:'三国名将·张飞',m:'勇猛刚烈，威震当阳'},
+    {name:'孟德',chars:['孟','德'],src:'魏武帝·曹操',m:'治世能臣，胸怀天下'},
+    {name:'玄德',chars:['玄','德'],src:'蜀汉昭烈帝·刘备',m:'宽仁爱民，弘毅宽厚'},
+    {name:'孔明',chars:['孔','明'],src:'蜀汉丞相·诸葛亮',m:'鞠躬尽瘁，死而后已'},
+    {name:'公瑾',chars:['公','瑾'],src:'东吴大都督·周瑜',m:'雄姿英发，雅量高致'},
+    {name:'子敬',chars:['子','敬'],src:'东吴重臣·鲁肃',m:'大智若愚，胸怀天下'},
+    {name:'子美',chars:['子','美'],src:'诗圣·杜甫',m:'忧国忧民，沉郁顿挫'},
+    {name:'太白',chars:['太','白'],src:'诗仙·李白',m:'豪放飘逸，笔落惊风雨'},
+    {name:'乐天',chars:['乐','天'],src:'唐诗人·白居易',m:'乐天知命，诗酒风流'},
+    {name:'微之',chars:['微','之'],src:'唐诗人·元稹',m:'微言大义，诗友相知'},
+    {name:'长吉',chars:['长','吉'],src:'唐诗人·李贺',m:'诗鬼奇崛，惊才绝艳'},
+    {name:'义山',chars:['义','山'],src:'唐诗人·李商隐',m:'情思绵邈，锦瑟无端'},
+    {name:'牧之',chars:['牧','之'],src:'唐诗人·杜牧',m:'俊爽豪迈，诗情画意'},
+    {name:'梦得',chars:['梦','得'],src:'唐诗人·刘禹锡',m:'诗豪放达，秋日胜春'},
+    {name:'摩诘',chars:['摩','诘'],src:'唐诗人·王维',m:'诗中有画，画中有诗'},
+    {name:'飞卿',chars:['飞','卿'],src:'唐诗人·温庭筠',m:'花间鼻祖，才思敏捷'},
+    {name:'子建',chars:['子','建'],src:'建安才子·曹植',m:'才高八斗，七步成诗'},
+    {name:'希文',chars:['希','文'],src:'北宋名臣·范仲淹',m:'先天下之忧而忧'},
+    {name:'永叔',chars:['永','叔'],src:'北宋文宗·欧阳修',m:'醉翁之意，一代文宗'},
+    {name:'明允',chars:['明','允'],src:'北宋文豪·苏洵',m:'明达公允，老成持重'},
+    {name:'文若',chars:['文','若'],src:'东汉谋士·荀彧',m:'王佐之才，算无遗策'},
+    {name:'景升',chars:['景','升'],src:'汉末群雄·刘表',m:'坐镇荆襄，儒雅温厚'},
+    {name:'汉升',chars:['汉','升'],src:'蜀汉名将·黄忠',m:'老当益壮，宝刀不老'},
+    {name:'元直',chars:['元','直'],src:'汉末谋士·徐庶',m:'孝义为先，荐贤任能'},
+    {name:'靖节',chars:['靖','节'],src:'隐逸之宗·陶渊明',m:'采菊东篱，高风亮节'},
+    {name:'五柳',chars:['五','柳'],src:'陶渊明号·五柳先生',m:'隐逸超然，田园之宗'},
+    {name:'幼安',chars:['幼','安'],src:'南宋词人·辛弃疾',m:'壮怀激烈，词中之龙'},
+    {name:'青莲',chars:['青','莲'],src:'李白号·青莲居士',m:'青莲出尘，诗仙风骨'},
+    {name:'香山',chars:['香','山'],src:'白居易号·香山居士',m:'乐天知命，香山闲适'},
+    {name:'东坡',chars:['东','坡'],src:'苏轼号·东坡居士',m:'一蓑烟雨，旷达洒脱'},
+    {name:'石湖',chars:['石','湖'],src:'南宋诗人·范成大号',m:'田园清丽，石湖烟波'},
+    {name:'竹山',chars:['竹','山'],src:'南宋词人·蒋捷号',m:'竹山听雨，词客风流'},
+    {name:'碧山',chars:['碧','山'],src:'南宋词人·王沂孙号',m:'咏物寄意，碧山清远'},
+    {name:'沧浪',chars:['沧','浪'],src:'《楚辞·渔父》',m:'沧浪之水，清浊自守'},
+    {name:'望舒',chars:['望','舒'],src:'《楚辞·离骚》',m:'月神驾车，光明前行'},
+    {name:'扶摇',chars:['扶','摇'],src:'《庄子·逍遥游》',m:'大鹏展翅，扶摇直上'},
+    {name:'静姝',chars:['静','姝'],src:'《诗经·邶风·静女》',m:'娴静美好，温婉动人'},
+    {name:'未央',chars:['未','央'],src:'《诗经·小雅》',m:'夜未央，美好不尽'}
+  ];
+
+  return {
+    CHARS: CHARS, GAN: GAN, ZHI: ZHI, ZODIAC: ZODIAC,
+    GAN_WX: GAN_WX, ZHI_WX: ZHI_WX,
+    SURNAME_STROKES: SURNAME_STROKES, ALLUSIONS: ALLUSIONS,
+    ZIBEI_POEMS: ZIBEI_POEMS, BAD_SYLLABLES: BAD_SYLLABLES,
+    RANK_SEQUENCES: RANK_SEQUENCES, ZODIAC_TIPS: ZODIAC_TIPS,
+    GRAND_SURNAMES: GRAND_SURNAMES,
+    HISTORICAL: HISTORICAL
+  };
+});
+</script>
+<script>
+/* ============================================================
+ * 中式起名 · 生成逻辑 (generator.js)
+ * 纯函数，无 DOM 依赖，浏览器与 Node 通用
+ * ============================================================ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) { module.exports = factory(require('./data.js')); }
+  else { root.NameGen = factory(root.NAME_DATA); }
+})(typeof self !== 'undefined' ? self : this, function (DATA) {
+  'use strict';
+
+  var GAN = DATA.GAN, ZHI = DATA.ZHI, ZODIAC = DATA.ZODIAC;
+  var CHARS = DATA.CHARS;
+
+  /* ---------- 工具 ---------- */
+
+  function randInt(n) { return Math.floor(Math.random() * n); }
+  function pick(arr) { return arr[randInt(arr.length)]; }
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = randInt(i + 1);
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function dedupe(arr, key) {
+    var seen = {}, out = [];
+    arr.forEach(function (x) {
+      var k = key ? x[key] : x;
+      if (seen[k]) return;
+      seen[k] = 1; out.push(x);
+    });
+    return out;
+  }
+
+  var TONE_CHARS = 'aeiou\u00fc';
+  var MARKS = {
+    1: '\u0101\u0113\u012b\u014d\u016b\u01d6',
+    2: '\u00e1\u00e9\u00ed\u00f3\u00fa\u01d8',
+    3: '\u01ce\u011b\u01d0\u01d2\u01d4\u01da',
+    4: '\u00e0\u00e8\u00ec\u00f2\u00f9\u01dc'
+  };
+
+  // shan1 -> shān
+  function toneMark(py) {
+    var mm = /^([a-z]+?)([1-5])$/.exec(py);
+    if (!mm) return py;
+    var body = mm[1], t = +mm[2];
+    if (t === 5) return body;
+    var idx = -1, i;
+    for (i = 0; i < 3; i++) { // a e o 优先
+      var c = 'aeo'.charAt(i);
+      var at = body.indexOf(c);
+      if (at >= 0) { idx = at; break; }
+    }
+    if (idx < 0) {
+      var li = body.lastIndexOf('i'), lu = body.lastIndexOf('u');
+      idx = Math.max(li, lu);
+    }
+    var vi = TONE_CHARS.indexOf(body.charAt(idx));
+    var mark = MARKS[t].charAt(vi);
+    return body.slice(0, idx) + mark + body.slice(idx + 1);
+  }
+
+  function toneOf(py) { var m = /([1-5])$/.exec(py); return m ? +m[1] : 0; }
+  function isPing(py) { var t = toneOf(py); return t === 1 || t === 2; }
+  function pingze(py) {
+    var t = toneOf(py);
+    if (t === 1 || t === 2) return '平';
+    if (t === 3 || t === 4) return '仄';
+    return '轻';
+  }
+
+  function charByName(c) {
+    for (var i = 0; i < CHARS.length; i++) if (CHARS[i].c === c) return CHARS[i];
+    return null;
+  }
+
+  // 天干地支 / 生肖
+  function ganZhi(year) {
+    if (!year || year < 0) return null;
+    var i = ((year - 4) % 60 + 60) % 60;
+    var gi = i % 10, zi = i % 12;
+    return {
+      gan: GAN[gi], zhi: ZHI[zi], zodiac: ZODIAC[zi],
+      ganzhi: GAN[gi] + ZHI[zi],
+      ganWx: DATA.GAN_WX[gi], zhiWx: DATA.ZHI_WX[zi]
+    };
+  }
+
+  function surnameStrokes(s) {
+    if (!s) return null;
+    if (DATA.SURNAME_STROKES[s]) return DATA.SURNAME_STROKES[s];
+    return null;
+  }
+
+  /* ---------- 候选筛选 ---------- */
+
+  // 五行：UI 下拉用拼音值，这里映射到汉字（也兼容直接传汉字）
+  var WX_MAP = { 'jin': '金', 'mu': '木', 'shui': '水', 'huo': '火', 'tu': '土' };
+
+  var STYLE_TAGS = {
+    nature:   ['自然', '山水', '天象', '花木'],
+    poem:     ['诗词', '文雅'],
+    lucky:    ['吉庆'],
+    elegant:  ['文雅', '品德', '智慧'],
+    strong:   ['刚健', '志向'],
+    gentle:   ['温婉'],
+    grand:    ['大气', '排行']
+  };
+
+  function filterCandidates(opts) {
+    opts = opts || {};
+    var styles = opts.styles || [];
+    var wx = WX_MAP[opts.wx] || opts.wx || 'auto';
+    var gender = opts.gender || 'any';
+    var avoid = (opts.avoidChars || '').split(/[\s,，、;；]+/).filter(Boolean);
+    var avoidPy = (opts.avoidPinyin || []).map(function (p) { return String(p).replace(/[1-5]$/, '').trim(); }).filter(Boolean);
+
+    var pool = CHARS.filter(function (ch) {
+      if (gender === 'm' && ch.g === 'f') return false;
+      if (gender === 'f' && ch.g === 'm') return false;
+      if (wx === 'bazi') {
+        var miss = opts.baziMissing || [];
+        if (miss.length && miss.indexOf(ch.wx) < 0) return false;
+      } else if (wx !== 'any' && wx !== 'auto') {
+        if (ch.wx !== wx) return false;
+      }
+      if (styles.length) {
+        var ok = false;
+        styles.forEach(function (s) {
+          var tags = STYLE_TAGS[s];
+          if (s === 'poem') {
+            if ((tags && tags.some(function (t) { return ch.t.indexOf(t) >= 0; })) || ch.s) ok = true;
+          } else if (tags && tags.some(function (t) { return ch.t.indexOf(t) >= 0; })) {
+            ok = true;
+          }
+        });
+        if (!ok) return false;
+      }
+      if (avoid.indexOf(ch.c) >= 0) return false;
+      if (avoidPy.indexOf(ch.py.replace(/[1-5]$/, '')) >= 0) return false;
+      return true;
+    });
+    return pool;
+  }
+
+  /* ---------- 谐音检查（带声调，避免误报） ---------- */
+  function homophoneWarnings(chars) {
+    var bad = {};
+    DATA.BAD_SYLLABLES.forEach(function (p) { bad[p] = 1; });
+    return chars.filter(function (ch) { return bad[ch.py]; }).map(function (ch) {
+      return '“' + ch.c + '”（' + toneMark(ch.py) + '）可能谐音不佳，请自行斟酌';
+    });
+  }
+
+  /* ---------- 名字评分（音韵/五行） ---------- */
+  function scoreChars(chars) {
+    var score = 0;
+    var tones = chars.map(function (c) { return toneOf(c.py); });
+    var wxs = chars.map(function (c) { return c.wx; });
+    for (var i = 0; i < tones.length - 1; i++) {
+      score += (tones[i] === tones[i + 1]) ? -2 : 1;
+    }
+    var uniqWx = dedupe(wxs);
+    score += uniqWx.length >= Math.min(2, chars.length) ? 2 : -1;
+    var pys = chars.map(function (c) { return c.py; });
+    if (dedupe(pys).length === pys.length) score += 1; else score -= 2;
+    // 末字响亮：避免与前字同声调
+    if (tones.length > 1 && tones[tones.length - 1] !== tones[tones.length - 2]) score += 1;
+    return score;
+  }
+
+  function describeChar(ch) {
+    if (!ch) return null;
+    return {
+      c: ch.c, py: ch.py, pyMark: toneMark(ch.py), wx: ch.wx, m: ch.m,
+      s: ch.s || '', t: ch.t, st: ch.st, g: ch.g,
+      ping: pingze(ch.py), tone: toneOf(ch.py)
+    };
+  }
+
+  /* ---------- 单名生成 ---------- */
+
+  function genIndividual(opts) {
+    opts = opts || {};
+    var surname = (opts.surname || '').trim();
+    var nameLen = opts.count || 2;
+    var numNames = opts.numNames || 5;
+    var poem = !!opts.poem;
+    var wx = opts.wx || 'auto';
+    var styles = opts.styles || [];
+
+    var pool = filterCandidates(opts);
+    if (!pool.length) return { names: [], error: '没有符合当前条件的字，请放宽筛选条件' };
+    // 典故匹配用宽松池（忽略 poem 风格标签，避免典故字被风格过滤掉）
+    var looseOpts = Object.assign({}, opts, { styles: (opts.styles || []).filter(function (s) { return s !== 'poem'; }) });
+
+    var results = [];
+    var usedFull = {};
+
+    // 诗词典故模式：优先从典故库取
+    if (poem && nameLen === 2 && DATA.ALLUSIONS.length) {
+      var allus = shuffle(DATA.ALLUSIONS);
+      for (var a = 0; a < allus.length && results.length < numNames; a++) {
+        var al = allus[a];
+        var cs = al.chars.map(charByName).filter(Boolean);
+        if (cs.length !== al.chars.length) continue;
+        if (!matchesOpts(cs, looseOpts)) continue;
+        var full = surname + cs.map(function (x) { return x.c; }).join('');
+        if (usedFull[full]) continue;
+        usedFull[full] = 1;
+        results.push(buildName(surname, cs, opts, { allusion: al }));
+      }
+      if (results.length >= numNames) return finalize(results, opts);
+    }
+
+    // 随机生成 + 择优
+    var attempts = Math.max(40, numNames * 12);
+    var best = [];
+    for (var t = 0; t < attempts; t++) {
+      var chosen = pickChars(pool, nameLen, opts);
+      if (!chosen) continue;
+      var full = surname + chosen.map(function (x) { return x.c; }).join('');
+      if (usedFull[full]) continue;
+      if (surname && full.length < 2) continue;
+      usedFull[full] = 1;
+      var score = scoreChars(chosen) + (poem ? 0 : Math.random() * 0.6);
+      best.push({ chosen: chosen, score: score, full: full });
+    }
+    best.sort(function (x, y) { return y.score - x.score; });
+    var seen = {};
+    best.forEach(function (b) {
+      if (results.length >= numNames) return;
+      var key = b.chosen.map(function (x) { return x.c; }).join('');
+      if (seen[key]) return;
+      seen[key] = 1;
+      results.push(buildName(surname, b.chosen, opts, {}));
+    });
+    return finalize(results, opts);
+  }
+
+  function matchesOpts(chars, opts) {
+    var poolCheck = filterCandidates(opts);
+    var set = {};
+    poolCheck.forEach(function (c) { set[c.c] = 1; });
+    return chars.every(function (c) { return !!set[c.c]; });
+  }
+
+  function pickChars(pool, n, opts) {
+    if (pool.length < 1) return null;
+    var pool2 = shuffle(pool);
+    var chosen = [];
+    var wxs = [];
+    var usedC = {}, usedPy = {};
+    for (var i = 0; i < pool2.length && chosen.length < n; i++) {
+      var ch = pool2[i];
+      if (usedC[ch.c]) continue;
+      if (usedPy[ch.py]) continue;
+      if (chosen.length && chosen[chosen.length - 1].py === ch.py) continue;
+      // auto 五行：尽量与前一字不同
+      if (opts.wx === 'auto' && chosen.length && ch.wx === chosen[chosen.length - 1].wx) {
+        if (Math.random() < 0.55) continue;
+      }
+      chosen.push(ch);
+      usedC[ch.c] = 1; usedPy[ch.py] = 1; wxs.push(ch.wx);
+    }
+    return chosen.length === n ? chosen : null;
+  }
+
+  function buildName(surname, chars, opts, extra) {
+    var desc = chars.map(describeChar);
+    var ganzhi = opts.birthYear ? ganZhi(+opts.birthYear) : null;
+    var wuge = null;
+    if (surname) wuge = calcWuge(surname, chars);
+    return {
+      full: surname + chars.map(function (x) { return x.c; }).join(''),
+      surname: surname,
+      chars: desc,
+      charsC: chars.map(function (x) { return x.c; }),
+      pinyin: desc.map(function (d) { return d.pyMark; }).join(' '),
+      pingze: desc.map(function (d) { return d.ping; }).join(''),
+      wuxing: desc.map(function (d) { return d.wx; }).join(''),
+      homophone: homophoneWarnings(chars),
+      wuge: wuge,
+      ganzhi: ganzhi,
+      allusion: extra.allusion || null
+    };
+  }
+
+  function finalize(list, opts) {
+    return {
+      names: list,
+      count: list.length,
+      meta: {
+        poolSize: filterCandidates(opts).length,
+        wx: opts.wx || 'auto',
+        styles: opts.styles || []
+      }
+    };
+  }
+
+  /* ---------- 三才五格（简化娱乐参考） ---------- */
+
+  var NUM_WX = ['水', '木', '木', '火', '火', '土', '土', '金', '金', '水']; // 尾数0-9
+  var SHENG = { '木': '火', '火': '土', '土': '金', '金': '水', '水': '木' };
+
+  function calcWuge(surname, chars) {
+    var sStrokes = surnameStrokes(surname);
+    if (sStrokes == null) return null;
+    var givenStrokes = chars.map(function (c) { return c.st; });
+    if (givenStrokes.some(function (s) { return !s; })) return null;
+    var gStrokes = givenStrokes.reduce(function (a, b) { return a + b; }, 0);
+    var lastSurnameStroke = sStrokes; // 单姓；复姓此处近似取总笔画
+    var tian = sStrokes + 1;
+    var ren = lastSurnameStroke + givenStrokes[0];
+    var di = gStrokes;
+    var zong = sStrokes + gStrokes;
+    var wai = zong - ren + 1;
+
+    function wxOf(n) { return NUM_WX[Math.abs(n) % 10]; }
+    var tianWx = wxOf(tian), renWx = wxOf(ren), diWx = wxOf(di);
+    var sancai = [tianWx, renWx, diWx];
+    var shengCount = 0;
+    if (SHENG[tianWx] === renWx) shengCount++;
+    if (SHENG[renWx] === diWx) shengCount++;
+    var note = shengCount === 2 ? '三才相生，布局顺畅（参考）'
+      : shengCount === 1 ? '三才半吉，较为平稳（参考）'
+      : '三才相克偏多，可作参考（娱乐性质）';
+    return {
+      tian: tian, ren: ren, di: di, wai: wai, zong: zong,
+      tianWx: tianWx, renWx: renWx, diWx: diWx,
+      sancai: sancai, note: note,
+      disclaimer: '简化算法，未按《康熙字典》繁体笔画与流派规则细分，仅供娱乐参考'
+    };
+  }
+
+  /* ---------- 八字排盘（节气按常见日期近似，±1 天，仅供参考） ---------- */
+  // 每月之"节"：立春/惊蛰/清明/立夏/芒种/小暑/立秋/白露/寒露/立冬/大雪/小寒
+  var JIE = [ {m:2,d:4},{m:3,d:6},{m:4,d:5},{m:5,d:6},{m:6,d:6},{m:7,d:7},{m:8,d:8},{m:9,d:8},{m:10,d:8},{m:11,d:7},{m:12,d:7},{m:1,d:6} ];
+  // 五虎遁：年干 -> 寅月天干序号（甲己丙作首…）
+  var WUHU = { '甲':2,'乙':4,'丙':6,'丁':8,'戊':0,'己':2,'庚':4,'辛':6,'壬':8,'癸':0 };
+  // 五鼠遁：日干 -> 子时天干序号（甲己还加甲…）
+  var WUSHU = { '甲':0,'乙':2,'丙':4,'丁':6,'戊':8,'己':0,'庚':2,'辛':4,'壬':6,'癸':8 };
+
+  function shiZhiIdx(hour) { return Math.floor(((hour + 1) % 24) / 2); }
+
+  // 输入公历年月日时(0-23)，返回四柱与五行统计
+  function bazi(year, month, day, hour) {
+    var y = +year, m = +month, d = +day, h = (hour == null || hour === '') ? 12 : +hour;
+    if (!y || !m || !d || m < 1 || m > 12 || d < 1 || d > 31 || h < 0 || h > 23 || isNaN(y)) return null;
+    // 月序：1=寅月 … 12=丑月（按"节"近似）
+    var jd = JIE[m - 1].d, idx;
+    if (m === 1) idx = (d >= jd ? 12 : 11);
+    else if (m === 2) idx = (d >= jd ? 1 : 12);
+    else idx = (d >= jd ? m - 1 : m - 2);
+    // 立春（约2/4）前归上一年
+    var yy = (m < 2 || (m === 2 && d < 4)) ? y - 1 : y;
+    var yg = GAN[(((yy - 4) % 10) + 10) % 10];
+    var yz = ZHI[(((yy - 4) % 12) + 12) % 12];
+    var mg = GAN[(WUHU[yg] + idx - 1 + 10) % 10];
+    var mz = ZHI[(idx + 1) % 12];
+    // 日柱：1900-01-01 = 甲戌（序号10）
+    var days = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(1900, 0, 1)) / 86400000);
+    var dIdx = (((days % 60) + 60 + 10) % 60);
+    var dg = GAN[dIdx % 10], dz = ZHI[dIdx % 12];
+    var hzIdx = shiZhiIdx(h);
+    var hg = GAN[(WUSHU[dg] + hzIdx) % 10];
+    var hz = ZHI[hzIdx];
+    var pillars = {
+      year:  { gan: yg, zhi: yz, ganzhi: yg + yz },
+      month: { gan: mg, zhi: mz, ganzhi: mg + mz },
+      day:   { gan: dg, zhi: dz, ganzhi: dg + dz },
+      hour:  { gan: hg, zhi: hz, ganzhi: hg + hz }
+    };
+    var wuxing = { '金': 0, '木': 0, '水': 0, '火': 0, '土': 0 };
+    var chars8 = [yg, yz, mg, mz, dg, dz, hg, hz];
+    chars8.forEach(function (ch) {
+      var gi = GAN.indexOf(ch);
+      var zi = ZHI.indexOf(ch);
+      var wxCh = gi >= 0 ? DATA.GAN_WX[gi] : DATA.ZHI_WX[zi];
+      wuxing[wxCh]++;
+    });
+    var missing = ['金', '木', '水', '火', '土'].filter(function (e) { return wuxing[e] === 0; });
+    return {
+      pillars: pillars,
+      wuxing: wuxing,
+      missing: missing,
+      monthIdx: idx,
+      note: '节气按常见日期近似（±1 天），晚子时(23:00-24:00)按当日处理；如需精确请核对万年历'
+    };
+  }
+
+  /* ---------- 家族/字辈 生成 ---------- */
+
+  function genFamily(opts) {
+    opts = opts || {};
+    var surname = (opts.surname || '').trim();
+    var nameLen = opts.nameLen || 2;
+    var memberCount = Math.max(1, opts.memberCount || 3);
+    var genChar = (opts.genChar || '').trim() || null;      // 字辈共用字
+    var genPos = opts.genPos || 1;                          // 1/2/3（名中第几位）
+    var rankType = opts.rankType || 'none';                 // none | sequence 名
+    var rankSeqName = opts.rankSeqName || '';               // RANK_SEQUENCES 的键
+    var rankCustom = (opts.rankCustom || '').trim();        // 自定义排行序列
+    var wx = opts.wx || 'auto';
+    var styles = opts.styles || [];
+
+    if (genChar && genPos > nameLen) genPos = nameLen;
+
+    var rankSeq = '';
+    if (rankType === 'sequence') {
+      rankSeq = rankCustom || (DATA.RANK_SEQUENCES[rankSeqName] || '');
+    }
+
+    var pool = filterCandidates(opts);
+    var freePool = pool;
+    // 字辈字若在库中则从候选剔除避免重复
+    var genEntry = genChar ? charByName(genChar) : null;
+    if (genEntry) freePool = freePool.filter(function (c) { return c.c !== genChar; });
+
+    var usedFull = {};
+    var members = [];
+    var usedFree = {}; // 尽量让自由位不重复
+
+    for (var i = 0; i < memberCount; i++) {
+      var slots = new Array(nameLen); // 每个元素: {c, py, wx, m, s, st, g} 或 null(待填)
+      var freeSlots = [];
+
+      if (genChar) {
+        slots[genPos - 1] = genEntry ? genEntry : { c: genChar, py: '', wx: '', m: '家族字辈字', s: '', st: 0, g: 'n', t: ['排行'] };
+      }
+      if (rankSeq) {
+        var rc = rankSeq.charAt(i % rankSeq.length);
+        var rankEntry = charByName(rc);
+        var rpos = -1;
+        // 排行字放在未被字辈占用的最后一个位置
+        for (var p = nameLen - 1; p >= 0; p--) { if (!slots[p]) { rpos = p; break; } }
+        if (rpos >= 0) {
+          slots[rpos] = rankEntry ? rankEntry : { c: rc, py: '', wx: '', m: '家族排行字', s: '', st: 0, g: 'n', t: ['排行'] };
+        }
+      }
+
+      // 填充自由位
+      for (var q = 0; q < nameLen; q++) if (!slots[q]) freeSlots.push(q);
+
+      // 从候选池为自由位选字（优先不重复）
+      var chosenFree = [];
+      var candidates = shuffle(freePool);
+      // 先过滤掉已用自由字与同音
+      for (var ci = 0; ci < candidates.length && chosenFree.length < freeSlots.length; ci++) {
+        var cd = candidates[ci];
+        if (usedFree[cd.c]) continue;
+        var clash = false;
+        for (var j = 0; j < chosenFree.length; j++) if (chosenFree[j].py === cd.py) { clash = true; break; }
+        if (clash) continue;
+        chosenFree.push(cd);
+      }
+      // 不足则放宽（允许重复字）
+      for (var ci2 = 0; ci2 < candidates.length && chosenFree.length < freeSlots.length; ci2++) {
+        var cd2 = candidates[ci2];
+        if (chosenFree.some(function (x) { return x.py === cd2.py; })) continue;
+        chosenFree.push(cd2);
+      }
+      // 仍不足则完全随机补
+      while (chosenFree.length < freeSlots.length && candidates.length) {
+        chosenFree.push(pick(candidates));
+      }
+
+      var fi = 0;
+      for (var s = 0; s < nameLen; s++) {
+        if (!slots[s] && chosenFree[fi]) {
+          slots[s] = chosenFree[fi];
+          usedFree[chosenFree[fi].c] = 1;
+          fi++;
+        }
+      }
+      if (slots.some(function (x) { return !x; })) continue;
+
+      var full = surname + slots.map(function (x) { return x.c; }).join('');
+      if (usedFull[full]) continue;
+      usedFull[full] = 1;
+
+      members.push({
+        index: i,
+        label: rankLabel(i, rankSeq),
+        full: full,
+        chars: slots.map(describeChar),
+        pinyin: slots.map(function (x) { return x.py ? toneMark(x.py) : ''; }).filter(Boolean).join(' '),
+        pingze: slots.map(function (x) { return x.py ? pingze(x.py) : ''; }).filter(Boolean).join(''),
+        wuxing: slots.map(function (x) { return x.wx || ''; }).filter(Boolean).join(''),
+        homophone: homophoneWarnings(slots.filter(function (x) { return x.py; }))
+      });
+      if (members.length >= memberCount) break;
+    }
+
+    return {
+      members: members,
+      count: members.length,
+      meta: {
+        genChar: genChar, genPos: genPos,
+        rankSeq: rankSeq, rankType: rankType,
+        poolSize: freePool.length
+      }
+    };
+  }
+
+  function rankLabel(i, rankSeq) {
+    if (rankSeq) {
+      var c = rankSeq.charAt(i % rankSeq.length);
+      return '第' + (i + 1) + '位 · “' + c + '”字辈';
+    }
+    var ord = ['长', '次', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
+    return (i < ord.length ? ord[i] : '第' + (i + 1)) + '子';
+  }
+
+  /* ---------- 历史/小说风字号（开屏随机优先） ---------- */
+  function genHistorical(opts) {
+    opts = opts || {};
+    var surname = (opts.surname || '').trim();
+    var numNames = opts.numNames || 8;
+    var pool = shuffle(DATA.HISTORICAL || []);
+    var used = {}, names = [];
+    for (var i = 0; i < pool.length && names.length < numNames; i++) {
+      var h = pool[i];
+      var full = surname + h.chars.join('');
+      if (used[full]) continue;
+      used[full] = 1;
+      var desc = h.chars.map(function (ch) {
+        var e = charByName(ch);
+        return e ? describeChar(e) : { c: ch, py: '', pyMark: '', wx: '', m: '', s: '', t: [], st: 0, g: 'n', ping: '', tone: 0 };
+      });
+      names.push({
+        full: full,
+        surname: surname,
+        chars: desc,
+        charsC: h.chars.slice(),
+        pinyin: desc.map(function (d) { return d.pyMark; }).filter(Boolean).join(' '),
+        wuxing: desc.map(function (d) { return d.wx; }).filter(Boolean).join(''),
+        src: h.src,
+        meaning: h.m,
+        historical: true
+      });
+    }
+    return { names: names, count: names.length };
+  }
+  /* ---------- 导出 ---------- */
+  return {
+    ganZhi: ganZhi,
+    bazi: bazi,
+    toneMark: toneMark,
+    pingze: pingze,
+    charByName: charByName,
+    surnameStrokes: surnameStrokes,
+    filterCandidates: filterCandidates,
+    homophoneWarnings: homophoneWarnings,
+    calcWuge: calcWuge,
+    genIndividual: genIndividual,
+    genFamily: genFamily,
+    genHistorical: genHistorical,
+    STYLE_TAGS: STYLE_TAGS,
+    DATA: DATA
+  };
+});
+</script>
+<script>
+/* ============================================================
+ * 国风起名 · 界面交互 (app.js)
+ * 依赖：data.js -> window.NAME_DATA, generator.js -> window.NameGen
+ * ============================================================ */
+(function () {
+  'use strict';
+  var D = window.NAME_DATA;
+  var G = window.NameGen;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function val(id) { var el = $(id); return el ? el.value.trim() : ''; }
+
+  /* ---------- 标签页 ---------- */
+  function initTabs() {
+    var tabs = document.querySelectorAll('.tab');
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        tabs.forEach(function (x) { x.classList.remove('active'); });
+        document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('active'); });
+        t.classList.add('active');
+        $('panel-' + t.dataset.tab).classList.add('active');
+      });
+    });
+  }
+
+  /* ---------- 多选风格 chips ---------- */
+  function initChips() {
+    ['s-styles', 'f-styles'].forEach(function (id) {
+      var box = $(id);
+      if (!box) return;
+      box.querySelectorAll('.chip').forEach(function (c) {
+        c.addEventListener('click', function () { c.classList.toggle('active'); });
+      });
+    });
+  }
+
+  function selectedStyles(id) {
+    var box = $(id);
+    if (!box) return [];
+    var out = [];
+    box.querySelectorAll('.chip.active').forEach(function (c) { out.push(c.dataset.style); });
+    return out;
+  }
+
+  /* ---------- 干支提示 ---------- */
+  function showGanZhi(year, el) {
+    if (!el) return;
+    var gz = year ? G.ganZhi(+year) : null;
+    el.textContent = gz
+      ? year + ' 年为 ' + gz.ganzhi + ' 年（' + gz.zodiac + '），天干属' + gz.ganWx + '、地支属' + gz.zhiWx + '。'
+      : '';
+  }
+
+  /* ---------- 单名生成 ---------- */
+  /* ---------- 长辈避讳解析 / 八字卡片 / 族谱导出 ---------- */
+  function parseAncestors(str, surname) {
+    var chars = [], pys = [];
+    if (!str) return { chars: chars, pinyin: pys };
+    var skip = surname ? surname.split('') : [];
+    String(str).split(/[\s,，、;；]+/).filter(Boolean).forEach(function (n) {
+      n.split('').forEach(function (ch) {
+        if (!ch || ch === ' ') return;
+        if (skip.indexOf(ch) >= 0) return;
+        if (chars.indexOf(ch) < 0) chars.push(ch);
+        var e = G.charByName(ch);
+        if (e) {
+          var pp = e.py.replace(/[1-5]$/, '');
+          if (pys.indexOf(pp) < 0) pys.push(pp);
+        }
+      });
+    });
+    return { chars: chars, pinyin: pys };
+  }
+
+  function baziCard(bz) {
+    var p = bz.pillars;
+    var miss = bz.missing.length ? bz.missing.join('、') : '无（五行俱全）';
+    return '<div class="name-card">' +
+      '<div class="name-top"><span class="big-name" style="font-size:26px;letter-spacing:4px">八字排盘</span></div>' +
+      '<div class="char-rows">' +
+        '<div class="char-info">四柱：<b>' + esc(p.year.ganzhi) + '</b> 年　<b>' + esc(p.month.ganzhi) + '</b> 月　<b>' + esc(p.day.ganzhi) + '</b> 日　<b>' + esc(p.hour.ganzhi) + '</b> 时</div>' +
+        '<div class="char-info">五行分布：金' + bz.wuxing['金'] + ' · 木' + bz.wuxing['木'] + ' · 水' + bz.wuxing['水'] + ' · 火' + bz.wuxing['火'] + ' · 土' + bz.wuxing['土'] + '</div>' +
+        '<div class="char-info"><b>五行缺：' + esc(miss) + '</b></div>' +
+        '<div class="hint">' + esc(bz.note) + '</div>' +
+      '</div></div>';
+  }
+
+  function exportFamilySheet(res) {
+    var sheet = $('print-sheet');
+    if (!sheet) return;
+    var surname = res.members[0].full.charAt(0);
+    var meta = [];
+    if (res.meta.genChar) meta.push('字辈字「' + res.meta.genChar + '」（名第' + res.meta.genPos + '位）');
+    if (res.meta.rankSeq) meta.push('排行序「' + res.meta.rankSeq + '」');
+    var rows = res.members.map(function (m) {
+      return '<tr><td>' + esc(m.label) + '</td><td class="fname">' + esc(m.full) + '</td><td>' + esc(m.pinyin) + '</td><td>' + esc(m.wuxing) + '</td><td>' + m.chars.map(function (c) { return esc(c.c) + '·' + esc(c.m); }).join('<br>') + '</td></tr>';
+    }).join('');
+    var d = new Date();
+    sheet.innerHTML =
+      '<h1>' + esc(surname) + '氏族谱 · 字辈世系</h1>' +
+      '<p class="psub">' + esc(meta.join('　')) + '</p>' +
+      '<table><thead><tr><th>排行</th><th>姓名</th><th>拼音</th><th>五行</th><th>字义</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<p class="pfoot">国风起名 生成于 ' + d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日</p>';
+    window.print();
+  }
+  function initSingle() {
+    var yearEl = $('s-year');
+    if (yearEl) yearEl.addEventListener('input', function () { showGanZhi(yearEl.value, $('s-ganzhi-hint')); });
+    $('s-go').addEventListener('click', function () {
+      var surname = val('s-surname');
+      var wx = val('s-wx');
+      var anc = parseAncestors(val('s-ancestors'), surname);
+      var bz = null, baziYear = null;
+      var birthDate = val('s-birthdate');
+      var birthHour = val('s-birthhour');
+      if (birthDate) {
+        var parts = birthDate.split('-');
+        baziYear = parseInt(parts[0], 10);
+        bz = G.bazi(baziYear, parseInt(parts[1], 10), parseInt(parts[2], 10), birthHour === '' ? null : parseInt(birthHour, 10));
+      }
+      if (wx === 'bazi' && !bz) {
+        $('s-results').innerHTML = '<div class="warn">按八字补缺需要先填写出生日期与出生时辰。</div>';
+        return;
+      }
+      var opts = {
+        surname: surname,
+        count: parseInt(val('s-count'), 10) || 2,
+        gender: val('s-gender'),
+        wx: wx,
+        baziMissing: bz ? bz.missing : [],
+        birthYear: baziYear || (val('s-year') ? parseInt(val('s-year'), 10) : null),
+        avoidChars: [val('s-avoid'), anc.chars.join(',')].filter(Boolean).join(','),
+        avoidPinyin: anc.pinyin,
+        numNames: parseInt(val('s-num'), 10) || 5,
+        styles: selectedStyles('s-styles'),
+        poem: selectedStyles('s-styles').indexOf('poem') >= 0
+      };
+      if (!surname) { $('s-results').innerHTML = '<div class="warn">请先填写姓氏。</div>'; return; }
+      var box = $('s-results');
+      var res;
+      try { res = G.genIndividual(opts); }
+      catch (e) { box.innerHTML = '<div class="warn">生成出错：' + esc(e && e.message ? e.message : e) + '</div>'; return; }
+      if (res.error) { box.innerHTML = '<div class="warn">' + esc(res.error) + '</div>'; return; }
+      if (!res.names.length) { box.innerHTML = '<div class="warn">暂无可生成的名字，请放宽条件。</div>'; return; }
+      $('s-bazi-box').innerHTML = bz ? baziCard(bz) : '';
+      var pre = [];
+      if (anc.chars.length) {
+        pre.push('<p class="hint">已避讳长辈名用字：' + esc(anc.chars.join('、')) + (anc.pinyin.length ? '；同音：' + esc(anc.pinyin.join('、')) : '') + '</p>');
+      }
+      box.innerHTML = pre.join('') + res.names.map(nameCard).join('');
+      bindCopy(box);
+    });
+  }
+  function wxBadge(wx) {
+    if (!wx) return '<span class="wx-badge wx-none">—</span>';
+    var cls = { '金': 'wx-jin', '木': 'wx-mu', '水': 'wx-shui', '火': 'wx-huo', '土': 'wx-tu' }[wx] || '';
+    return '<span class="wx-badge ' + cls + '">' + esc(wx) + '</span>';
+  }
+  function nameCard(n) {
+    var rows = n.chars.map(function (c) {
+      var tags = c.t.map(function (t) { return '#' + t; }).join(' ');
+      var src = c.s ? '<div class="source">出处：' + esc(c.s) + '</div>' : '';
+      return '<div class="char-row">' +
+        '<div class="char-cell">' + esc(c.c) + '</div>' +
+        '<div class="char-info">' +
+          wxBadge(c.wx) + '<b>' + esc(c.pyMark) + '</b>（' + esc(c.ping) + '声 · ' + c.st + '画）' +
+          '<div>' + esc(c.m) + '</div>' + src +
+          '<div style="font-size:11.5px;color:#a99f8d">' + esc(tags) + '</div>' +
+        '</div></div>';
+    }).join('');
+
+    var extra = [];
+    if (n.ganzhi) {
+      extra.push('干支 <b>' + esc(n.ganzhi.ganzhi) + '</b>（' + esc(n.ganzhi.zodiac) + ' · 天干' + esc(n.ganzhi.ganWx) + ' · 地支' + esc(n.ganzhi.zhiWx) + '）');
+    }
+    if (n.wuge) {
+      extra.push('五格(简化) 天' + n.wuge.tian + ' 人' + n.wuge.ren + ' 地' + n.wuge.di + ' 外' + n.wuge.wai + ' 总' + n.wuge.zong +
+        ' · 三才 ' + n.wuge.sancai.join('') + ' · ' + esc(n.wuge.note));
+    }
+    var extraHtml = extra.length
+      ? '<div class="extra-line">' + extra.map(function (x) { return x + '<br>'; }).join('') + '</div>'
+      : '';
+    var allusionHtml = n.allusion
+      ? '<div class="extra-line source">典故：<b>' + esc(n.allusion.name) + '</b> —— ' + esc(n.allusion.src) + '（' + esc(n.allusion.m) + '）</div>'
+      : '';
+    var warnHtml = n.homophone.length
+      ? '<div class="warn">⚠ ' + n.homophone.map(esc).join('；') + '</div>'
+      : '';
+
+    return '<div class="name-card">' +
+      '<div class="name-top">' +
+        '<span class="big-name">' + esc(n.full) + '</span>' +
+        '<div class="name-meta">' +
+          '<span>拼音 <b>' + esc(n.pinyin) + '</b></span>' +
+          '<span>五行 <b>' + esc(n.wuxing) + '</b></span>' +
+          '<span>平仄 <b>' + esc(n.pingze) + '</b></span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="char-rows">' + rows + '</div>' +
+      allusionHtml + extraHtml + warnHtml +
+      '<button class="copy-btn" data-copy="' + esc(n.full + '（' + n.pinyin + '）') + '">复制</button>' +
+    '</div>';
+  }
+  function initFamily() {
+    var poemSel = $('f-poem');
+    D.ZIBEI_POEMS.forEach(function (p, i) {
+      var o = document.createElement('option');
+      o.value = String(i);
+      o.textContent = p.name;
+      poemSel.appendChild(o);
+    });
+    poemSel.addEventListener('change', function () {
+      var show = $('f-poem-show');
+      var idx = poemSel.value;
+      if (idx === '') { show.textContent = ''; return; }
+      var p = D.ZIBEI_POEMS[+idx];
+      $('f-gen').value = p.poem.charAt(0);
+      show.textContent = '『' + p.poem + '』 已取第 1 字「' + p.poem.charAt(0) + '」填入字辈字，可手动修改。' + p.note;
+    });
+
+    var rankSel = $('f-rank');
+    rankSel.addEventListener('change', function () {
+      $('f-rankcustom-wrap').hidden = rankSel.value !== 'custom';
+    });
+
+    $('f-go').addEventListener('click', function () {
+      var surname = val('f-surname');
+      var anc = parseAncestors(val('f-ancestors'), surname);
+      var opts = {
+        surname: surname,
+        memberCount: parseInt(val('f-count'), 10) || 3,
+        nameLen: parseInt(val('f-len'), 10) || 2,
+        genChar: val('f-gen'),
+        genPos: parseInt(val('f-genpos'), 10) || 1,
+        rankType: val('f-rank'),
+        rankSeqName: val('f-rank'),
+        rankCustom: val('f-rankcustom'),
+        wx: val('f-wx'),
+        gender: val('f-gender'),
+        avoidChars: [val('f-avoid'), anc.chars.join(',')].filter(Boolean).join(','),
+        avoidPinyin: anc.pinyin,
+        styles: selectedStyles('f-styles')
+      };
+      if (!surname) { $('f-results').innerHTML = '<div class="warn">请先填写家族姓氏。</div>'; return; }
+      var box = $('f-results');
+      var res;
+      try { res = G.genFamily(opts); }
+      catch (e) { box.innerHTML = '<div class="warn">生成出错：' + esc(e && e.message ? e.message : e) + '</div>'; return; }
+      if (!res.members.length) { box.innerHTML = '<div class="warn">生成失败：候选字不足或条件过严，请放宽条件。</div>'; return; }
+      var pre = [];
+      if (anc.chars.length) {
+        pre.push('<p class="hint">已避讳长辈名用字：' + esc(anc.chars.join('、')) + (anc.pinyin.length ? '；同音：' + esc(anc.pinyin.join('、')) : '') + '</p>');
+      }
+      box.innerHTML = pre.join('') + familyHtml(res);
+      bindCopy(box);
+      var exp = document.getElementById('f-export');
+      if (exp) exp.addEventListener('click', function () { exportFamilySheet(res); });
+    });
+  }
+  function familyHtml(res) {
+    var meta = [];
+    if (res.meta.genChar) meta.push('同辈共用字「' + res.meta.genChar + '」（名第' + res.meta.genPos + '位）');
+    if (res.meta.rankSeq) meta.push('排行序「' + res.meta.rankSeq + '」依次取用');
+    var head = '<div class="family-box">' +
+      '<h3 class="family-title">' + esc(res.members[0].full.charAt(0) || '') + '氏 · 家族谱名' +
+      (meta.length ? '　<small style="font-size:12px;color:#6b6355">' + meta.map(esc).join(' · ') + '</small>' : '') +
+      '</h3>' +
+      '<table class="family-table"><thead><tr><th>排行</th><th>姓名</th><th>拼音</th><th>五行</th><th>字义</th></tr></thead><tbody>';
+
+    var body = res.members.map(function (m) {
+      var meanings = m.chars.map(function (c) {
+        return esc(c.c) + '·' + esc(c.m) + (c.s ? '（' + esc(c.s) + '）' : '');
+      }).join('<br>');
+      var pinyins = m.chars.map(function (c) { return esc(c.pyMark); }).join(' ');
+      return '<tr>' +
+        '<td>' + esc(m.label) + '</td>' +
+        '<td class="fname">' + esc(m.full) + '</td>' +
+        '<td>' + pinyins + '</td>' +
+        '<td>' + m.chars.map(function (c) { return wxBadge(c.wx || ''); }).join('') + '</td>' +
+        '<td class="fchars">' + meanings + '</td>' +
+      '</tr>';
+    }).join('');
+    var warn = res.members.some(function (m) { return m.homophone.length; })
+      ? '<div class="warn">⚠ ' + res.members.filter(function (m) { return m.homophone.length; })
+          .map(function (m) { return m.full + '：' + m.homophone.join('；'); }).join('；') + '</div>'
+      : '';
+    var note = res.members.length < res.count
+      ? '<div class="warn">候选字不足，仅生成 ' + res.members.length + ' 位，请放宽条件。</div>'
+      : '<p class="hint">排行字若少于人数会循环使用；本页为文化参考原型，具体字辈请以族谱为准。</p>';
+    return head + body + '</tbody></table>' + warn + note +
+      '<button class="copy-btn" data-copy="' + esc(res.members.map(function (m) { return m.full; }).join(' ')) + '">复制全部姓名</button>' +
+      '<button class="copy-btn" id="f-export">导出族谱（打印 / 存 PDF）</button>' +
+      '</div>';
+  }
+  function bindCopy(root) {
+    root.querySelectorAll('.copy-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var text = b.dataset.copy || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            var old = b.textContent; b.textContent = '已复制'; setTimeout(function () { b.textContent = old; }, 1200);
+          });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          var old = b.textContent; b.textContent = '已复制'; setTimeout(function () { b.textContent = old; }, 1200);
+        }
+      });
+    });
+  }
+  /* ---------- 文化字库 ---------- */
+  function initLibrary() {
+    var state = { q: '', wx: 'all', g: 'all' };
+    function render() {
+      var list = D.CHARS.filter(function (c) {
+        if (state.wx !== 'all' && c.wx !== state.wx) return false;
+        if (state.g === 'm' && c.g === 'f') return false;
+        if (state.g === 'f' && c.g === 'm') return false;
+        if (state.q) {
+          var q = state.q.toLowerCase();
+          var py = c.py.replace(/[1-5]$/, '');
+          if (c.c.indexOf(state.q) < 0 && py.indexOf(q) < 0 && c.m.indexOf(state.q) < 0) return false;
+        }
+        return true;
+      });
+      $('lib-total').textContent = list.length;
+      $('lib-grid').innerHTML = list.map(function (c) {
+        return '<div class="lib-item">' +
+          '<span class="lc">' + esc(c.c) + '</span><span class="lpy">' + esc(G.toneMark(c.py)) + '</span>' +
+          '<div class="lm">' + esc(c.m) + (c.s ? '　<span class="source">' + esc(c.s) + '</span>' : '') + '</div>' +
+          wxBadge(c.wx) +
+          '</div>';
+      }).join('');
+    }
+    $('lib-search').addEventListener('input', function () { state.q = this.value.trim(); render(); });
+    $('lib-wx').querySelectorAll('.chip').forEach(function (c) {
+      c.addEventListener('click', function () {
+        $('lib-wx').querySelectorAll('.chip').forEach(function (x) { x.classList.remove('active'); });
+        c.classList.add('active');
+        state.wx = c.dataset.wx; render();
+      });
+    });
+    $('lib-gender').querySelectorAll('.chip').forEach(function (c) {
+      c.addEventListener('click', function () {
+        $('lib-gender').querySelectorAll('.chip').forEach(function (x) { x.classList.remove('active'); });
+        c.classList.add('active');
+        state.g = c.dataset.g; render();
+      });
+    });
+    render();
+  }
+
+  /* ---------- 文化小知识 ---------- */
+  function initKnowledge() {
+    var y = $('k-year');
+    function show() { showGanZhi(y.value, $('k-year-out')); }
+    y.addEventListener('input', show);
+
+    var rows = D.ZODIAC.map(function (z) {
+      return '<tr><td><b>' + z + '</b></td><td>' + esc(D.ZODIAC_TIPS[z]) + '</td></tr>';
+    }).join('');
+    $('k-zodiac').innerHTML = '<thead><tr><th>生肖</th><th>传统取名习俗（民俗参考）</th></tr></thead><tbody>' + rows + '</tbody>';
+
+    $('k-poems').innerHTML = D.ZIBEI_POEMS.map(function (p) {
+      return '<div class="poem-item"><div class="pn">' + esc(p.name) + '</div>' +
+        '<div class="pt">' + esc(p.poem) + '</div>' +
+        '<div class="pnote">' + esc(p.note) + '</div></div>';
+    }).join('');
+  }
+
+  /* ---------- 开屏：不多逼逼，直接随机 ---------- */
+  function randomSurname() {
+    var list = (D && D.GRAND_SURNAMES) || ['王', '李', '张'];
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  function histCard(n) {
+    var rows = n.chars.map(function (c) {
+      var info = c.pyMark ? wxBadge(c.wx) + '<b>' + esc(c.pyMark) + '</b> ' + esc(c.m) : '';
+      return '<div class="char-row"><div class="char-cell">' + esc(c.c) + '</div><div class="char-info">' + info + '</div></div>';
+    }).join('');
+    return '<div class="name-card">' +
+      '<div class="name-top"><span class="big-name">' + esc(n.full) + '</span>' +
+      '<div class="name-meta"><span>出处 <b>' + esc(n.src) + '</b></span><span>五行 <b>' + esc(n.wuxing || '—') + '</b></span></div></div>' +
+      '<div class="char-rows">' + rows + '</div>' +
+      '<div class="extra-line source">寓意：' + esc(n.meaning) + '</div>' +
+      '<button class="copy-btn" data-copy="' + esc(n.full) + '">复制</button>' +
+    '</div>';
+  }
+  function splashRandom() {
+    var surname = val('sp-surname') || randomSurname();
+    var box = $('sp-results');
+    var html = [];
+    // 6 个历史/小说风字号 + 3 个大器名
+    var hist;
+    var grand;
+    try {
+      hist = G.genHistorical({ surname: surname, numNames: 6 });
+      grand = G.genIndividual({ surname: surname, count: 2, gender: 'any', wx: 'auto', styles: ['grand'], numNames: 3 });
+    } catch (e) {
+      box.innerHTML = '<div class="warn">生成出错：' + esc(e && e.message ? e.message : e) + '</div>'; return;
+    }
+    (hist.names || []).forEach(function (n) { html.push(histCard(n)); });
+    if (grand && grand.names) grand.names.forEach(function (n) { html.push(nameCard(n)); });
+    if (!html.length) { box.innerHTML = '<div class="warn">暂无可生成的名字，请重试。</div>'; return; }
+    box.innerHTML = html.join('');
+    bindCopy(box);
+    $('sp-sub').hidden = false;
+  }
+
+  function initSplash() {
+    var splashEl = $('splash');
+    if (!splashEl) return;
+    splashEl.classList.add('show');
+    $('sp-go').addEventListener('click', splashRandom);
+    $('sp-more').addEventListener('click', splashRandom);
+    $('sp-skip').addEventListener('click', function () { splashEl.classList.remove('show'); });
+    $('sp-enter').addEventListener('click', function () { splashEl.classList.remove('show'); window.scrollTo(0, 0); });
+  }
+  /* ---------- 启动 ---------- */
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      initTabs(); initChips(); initSingle(); initFamily(); initLibrary(); initKnowledge(); initSplash();
+    } catch (e) {
+      var box = document.createElement('div');
+      box.className = 'warn';
+      box.style.margin = '14px auto';
+      box.style.maxWidth = '640px';
+      box.textContent = '脚本初始化出错：' + (e && e.message ? e.message : e) + '。若页面无样式或按钮无反应，请改用单文件版 index-single.html 打开。';
+      document.body.appendChild(box);
+      if (window.console && console.error) console.error(e);
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国风起名 · 中式姓名工坊</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="splash" class="splash">
+  <div class="splash-box">
+    <div class="seal splash-seal">名</div>
+    <h2 class="splash-title">国风起名</h2>
+    <p class="splash-prompt">不多逼逼，直接随机</p>
+    <input id="sp-surname" type="text" placeholder="姓氏（选填，留空随机）" maxlength="4" autocomplete="off">
+    <div class="splash-actions">
+      <button id="sp-go" class="btn-primary">⚡ 直接随机</button>
+      <button id="sp-skip" class="btn-ghost">跳过，进入完整工具</button>
+    </div>
+    <div id="sp-results" class="results"></div>
+    <div id="sp-sub" class="splash-sub" hidden>
+      <button id="sp-more" class="btn-ghost">再换一批</button>
+      <button id="sp-enter" class="btn-primary">进入完整工具</button>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="seal">名</div>
+    <div class="header-text">
+      <h1>国风起名</h1>
+      <p class="subtitle">中式姓名工坊 · 五行 · 天干地支 · 字辈排行 · 诗词典故 · 音韵字形</p>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="single">单名起名</button>
+  <button class="tab" data-tab="family">家族起名</button>
+  <button class="tab" data-tab="library">文化字库</button>
+  <button class="tab" data-tab="knowledge">文化小知识</button>
+</nav>
+
+<main class="wrap">
+
+  <!-- ================= 单名起名 ================= -->
+  <section id="panel-single" class="panel active">
+    <div class="form-grid">
+      <label class="field">姓氏
+        <input id="s-surname" type="text" placeholder="如：李" maxlength="4">
+      </label>
+      <label class="field">名字字数
+        <select id="s-count">
+          <option value="1">1 字</option>
+          <option value="2" selected>2 字</option>
+          <option value="3">3 字</option>
+        </select>
+      </label>
+      <label class="field">性别倾向
+        <select id="s-gender">
+          <option value="any">不限</option>
+          <option value="m">偏男</option>
+          <option value="f">偏女</option>
+        </select>
+      </label>
+      <label class="field">五行偏好
+        <select id="s-wx">
+          <option value="auto">平衡（推荐）</option>
+          <option value="jin">补 金</option>
+          <option value="mu">补 木</option>
+          <option value="shui">补 水</option>
+          <option value="huo">补 火</option>
+          <option value="tu">补 土</option>
+          <option value="bazi">按八字补缺（需填出生日期/时辰）</option>
+          <option value="any">不限</option>
+        </select>
+      </label>
+      <label class="field">出生年份（选填）
+        <input id="s-year" type="number" placeholder="如 2024" min="1900" max="2100">
+      </label>
+      <label class="field">出生日期（八字用，选填）
+        <input id="s-birthdate" type="date" min="1900-01-01" max="2100-12-31">
+      </label>
+      <label class="field">出生时辰（八字用，选填）
+        <select id="s-birthhour">
+          <option value="">未选</option>
+          <option value="0">子时 23:00–01:00</option>
+          <option value="2">丑时 01:00–03:00</option>
+          <option value="4">寅时 03:00–05:00</option>
+          <option value="6">卯时 05:00–07:00</option>
+          <option value="8">辰时 07:00–09:00</option>
+          <option value="10">巳时 09:00–11:00</option>
+          <option value="12">午时 11:00–13:00</option>
+          <option value="14">未时 13:00–15:00</option>
+          <option value="16">申时 15:00–17:00</option>
+          <option value="18">酉时 17:00–19:00</option>
+          <option value="20">戌时 19:00–21:00</option>
+          <option value="22">亥时 21:00–23:00</option>
+        </select>
+      </label>
+      <label class="field">生成数量
+        <select id="s-num">
+          <option>3</option><option selected>5</option><option>8</option><option>10</option>
+        </select>
+      </label>
+      <label class="field wide">避讳字（选填，逗号分隔，如长辈名用字）
+        <input id="s-avoid" type="text" placeholder="如：山,海,云">
+      </label>
+      <label class="field wide">长辈避讳姓名（选填，逗号分隔）
+        <input id="s-ancestors" type="text" placeholder="如：李建国,王秀英 —— 自动避开长辈名用字与同音字">
+      </label>
+    </div>
+
+    <div class="chips" id="s-styles">
+      <span class="chips-label">风格（可多选）</span>
+      <button class="chip" data-style="nature">自然山水</button>
+      <button class="chip active" data-style="poem">诗词典故</button>
+      <button class="chip" data-style="lucky">吉祥富贵</button>
+      <button class="chip" data-style="elegant">清雅文气</button>
+      <button class="chip" data-style="strong">刚健大气</button>
+      <button class="chip" data-style="gentle">温婉柔美</button>
+    </div>
+
+    <div class="actions">
+      <button id="s-go" class="btn-primary">起 名</button>
+    </div>
+    <p id="s-ganzhi-hint" class="hint"></p>
+    <div id="s-bazi-box"></div>
+    <div id="s-results" class="results"></div>
+  </section>
+
+  <!-- ================= 家族起名 ================= -->
+  <section id="panel-family" class="panel">
+    <div class="form-grid">
+      <label class="field">家族姓氏
+        <input id="f-surname" type="text" placeholder="如：李" maxlength="4">
+      </label>
+      <label class="field">家族人数
+        <select id="f-count">
+          <option>2</option><option selected>3</option><option>4</option><option>5</option>
+          <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+        </select>
+      </label>
+      <label class="field">名字字数
+        <select id="f-len">
+          <option value="2" selected>2 字</option>
+          <option value="3">3 字</option>
+        </select>
+      </label>
+      <label class="field">字辈诗（选填，用于取字辈字）
+        <select id="f-poem">
+          <option value="">不使用示例字辈诗</option>
+        </select>
+      </label>
+      <label class="field">字辈字
+        <input id="f-gen" type="text" placeholder="如：德（同辈共用字）" maxlength="1">
+      </label>
+      <label class="field">字辈字位置
+        <select id="f-genpos">
+          <option value="1">名首</option>
+          <option value="2">名中</option>
+          <option value="3">名末</option>
+        </select>
+      </label>
+      <label class="field">排行字
+        <select id="f-rank">
+          <option value="none">不使用</option>
+          <option value="bozhong">伯仲叔季</option>
+          <option value="yuanheng">元亨利贞</option>
+          <option value="renyi">仁义礼智信</option>
+          <option value="wenliang">温良恭俭让</option>
+          <option value="zhongxiao">孝悌忠信</option>
+          <option value="digits">一二三四…</option>
+          <option value="custom">自定序列</option>
+        </select>
+      </label>
+      <label class="field" id="f-rankcustom-wrap" hidden>自定排行序列
+        <input id="f-rankcustom" type="text" placeholder="按顺序，如：清雅儒俊">
+      </label>
+      <label class="field">五行偏好
+        <select id="f-wx">
+          <option value="auto">平衡（推荐）</option>
+          <option value="jin">补 金</option><option value="mu">补 木</option>
+          <option value="shui">补 水</option><option value="huo">补 火</option>
+          <option value="tu">补 土</option><option value="any">不限</option>
+        </select>
+      </label>
+      <label class="field">性别倾向
+        <select id="f-gender">
+          <option value="any">不限</option><option value="m">偏男</option><option value="f">偏女</option>
+        </select>
+      </label>
+      <label class="field wide">避讳字（选填）
+        <input id="f-avoid" type="text" placeholder="如：山,海">
+      </label>
+      <label class="field wide">长辈避讳姓名（选填，逗号分隔）
+        <input id="f-ancestors" type="text" placeholder="如：李建国 —— 自动避开长辈名用字与同音字">
+      </label>
+    </div>
+
+    <div class="chips" id="f-styles">
+      <span class="chips-label">统一风格（可多选）</span>
+      <button class="chip" data-style="nature">自然山水</button>
+      <button class="chip" data-style="poem">诗词典故</button>
+      <button class="chip active" data-style="lucky">吉祥富贵</button>
+      <button class="chip" data-style="elegant">清雅文气</button>
+      <button class="chip" data-style="strong">刚健大气</button>
+      <button class="chip" data-style="gentle">温婉柔美</button>
+    </div>
+
+    <p id="f-poem-show" class="hint"></p>
+    <div class="actions">
+      <button id="f-go" class="btn-primary">起家族名</button>
+    </div>
+    <div id="f-results" class="results"></div>
+  </section>
+
+  <!-- ================= 文化字库 ================= -->
+  <section id="panel-library" class="panel">
+    <div class="lib-toolbar">
+      <input id="lib-search" type="search" placeholder="搜索汉字 / 拼音 / 寓意，如：海、shan、玉">
+      <div class="chips inline" id="lib-wx">
+        <button class="chip active" data-wx="all">全部</button>
+        <button class="chip" data-wx="金">金</button>
+        <button class="chip" data-wx="木">木</button>
+        <button class="chip" data-wx="水">水</button>
+        <button class="chip" data-wx="火">火</button>
+        <button class="chip" data-wx="土">土</button>
+      </div>
+      <div class="chips inline" id="lib-gender">
+        <button class="chip active" data-g="all">不限</button>
+        <button class="chip" data-g="m">偏男</button>
+        <button class="chip" data-g="f">偏女</button>
+      </div>
+    </div>
+    <p class="hint">字库共 <span id="lib-total">0</span> 字，五行归属参考《康熙字典》等传统来源，不同流派或有差异。</p>
+    <div id="lib-grid" class="lib-grid"></div>
+  </section>
+
+  <!-- ================= 文化小知识 ================= -->
+  <section id="panel-knowledge" class="panel">
+    <div class="k-card">
+      <h3>① 天干地支 · 年份换算</h3>
+      <p>输入公历年份，查看对应干支与生肖（可对照孩子的出生年份）：</p>
+      <input id="k-year" type="number" placeholder="如 2024" min="1900" max="2100">
+      <p id="k-year-out" class="hint"></p>
+    </div>
+    <div class="k-card">
+      <h3>② 生肖取名习俗（民俗参考）</h3>
+      <table id="k-zodiac" class="k-table"></table>
+    </div>
+    <div class="k-card">
+      <h3>③ 字辈文化</h3>
+      <p>字辈（辈分派语）是同宗同族为区分世系而预定的谱名用字，通常按一首诗或一句对联逐代取用，同辈共用一字。常见如孔氏“希言公彦承，弘闻贞尚胤”，以及“忠孝传家远，诗书继世长”等。本工具支持：<b>同辈共用字</b> + <b>排行/序齿字</b>（伯仲叔季、元亨利贞等）组合生成整族名字。</p>
+      <div id="k-poems"></div>
+    </div>
+    <div class="k-card">
+      <h3>④ 五行与取名</h3>
+      <p>传统认为人名用字可与生辰八字互补（“补缺”）。本工具提供<b>五行偏好</b>筛选；真正的八字排盘需要出生年月日时，后续可接入。字的五行归属依《康熙字典》等传统说法，不同流派（如按部首、按音、按笔画）结论可能不同，请理性看待。</p>
+    </div>
+    <div class="k-card">
+      <h3>⑤ 三才五格（简化娱乐参考）</h3>
+      <p>五格指天格、人格、地格、外格、总格，由姓名笔画推算；三才即天、人、地三格五行。本工具用<b>简体笔画</b>简化计算并提示三才相生关系，未按《康熙字典》繁体笔画及各流派规则细分，<b>仅供娱乐参考</b>，请勿过度迷信。</p>
+    </div>
+    <div class="k-card">
+      <h3>⑥ 起名小贴士</h3>
+      <ul>
+        <li><b>音韵：</b>平仄相间、声调错落，念起来朗朗上口；避免相邻同声调与拗口音节。</li>
+        <li><b>字形：</b>结构协调、繁简得当，避免过于生僻或难写的字。</li>
+        <li><b>谐音：</b>连读后避免不雅谐音（工具已内置基础检测）。</li>
+        <li><b>避讳：</b>避免与直系长辈重名或同音。</li>
+        <li><b>寓意：</b>可托物言志（山河日月）、借典抒怀（诗词典故）、寄寓品德（仁义智信）、祈福纳吉（福禄寿喜）。</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>国风起名 · 原型演示 · 数据与结论仅供取名文化参考，不构成任何命理断言</p>
+</footer>
+
+<div id="print-sheet" class="print-sheet"></div>
+
+<script src="js/data.js"></script>
+<script src="js/generator.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
